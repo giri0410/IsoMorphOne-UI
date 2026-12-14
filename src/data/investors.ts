@@ -52,4 +52,4 @@ export function breakEvenCoreClients(a = assumptions): number {
 }
 
 /** TODO(business): put the deck PDF at public/isomorph-one-investor-deck.pdf, or point this at the hosted deck. */
-export const investorDeckUrl = '/isomorph-one-investor-deck.pdf';
+export const investorDeckUrl = `${import.meta.env.BASE_URL}isomorph-one-investor-deck.pdf`;
