@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily check-in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}a:hover{color:#8E6822}
+:focus-visible{outline:2px solid #D4A537;outline-offset:3px;border-radius:6px}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAF8F3; font-family: Inter, system-ui, sans-serif; color: #0B1B3A; font-size: 16px; line-height: 1.55">
+<dc-import name="Nav" active="ritual" hint-size="100%,81px"></dc-import>
+
+<section id="daily-check-in" aria-labelledby="check-in-title" style="background: #fff; border-top: 1px solid #E7E0CF; border-bottom: 1px solid #E7E0CF">
+<div style="max-width: 1680px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 64px) 40px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="check-in-title" style="margin: 0; max-width: 15em; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.035em">Your day, from a 10-second check-in at 08:15 to midnight</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 36em">One tap in the morning is the only thing you do. Step through the day, or see what happens when things don't go to plan.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+<div role="group" aria-label="Scenario" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{scenarioOptions}}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="cursor: pointer; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 15px; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin: 0; font-size: 14px; color: #34507F">{{intro}}</p>
+</div>
+</div>
+
+<div style="max-width: 1680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px) 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<ol style="flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+<li>
+<button type="button" aria-current="{{s.current}}" onClick="{{s.pick}}" style="width: 100%; text-align: left; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px 16px; border: 0; border-left: 3px solid {{s.rail}}; border-radius: 0 14px 14px 0; background: {{s.bg}}; color: #0B1B3A; cursor: pointer; font: inherit">
+<span class="num" style="font-size: 15px; color: {{s.timeColor}}; padding-top: 2px">{{s.time}}</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 600; font-size: 17px">{{s.title}}</span>
+<span style="font-size: 14px; color: #34507F">{{s.description}}</span>
+</span>
+</button>
+</li>
+</sc-for>
+</ol>
+
+<div style="flex: 0 1 380px; min-width: 0; margin-left: auto; margin-right: auto; display: flex; flex-direction: column; align-items: center; gap: 20px">
+<div role="group" aria-label="{{phoneLabel}}" style="width: 100%; max-width: 360px; height: 640px; border-radius: 44px; background: #0B1B3A; padding: 12px; box-shadow: 0 40px 80px -40px rgba(11,27,58,.6)">
+<div style="height: 100%; border-radius: 34px; overflow: hidden; display: flex; flex-direction: column">
+<div aria-live="polite" style="height: 100%; display: flex; flex-direction: column; background: {{skin.screenBg}}">
+<div style="padding: 22px 20px 14px; display: flex; align-items: center; gap: 10px; background: {{skin.barBg}}; color: {{skin.barFg}}; border-bottom: {{skin.barBorder}}">
+<span style="width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: 14px; background: {{skin.iconBg}}; color: {{skin.iconFg}}">{{chrome.icon}}</span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 15px">{{chrome.app}}</span><span style="font-size: 12px; opacity: .75">{{chrome.sub}}</span></span>
+</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #fff; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 rgba(11,27,58,.06)">
+<p style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em">{{step.heading}}</p>
+<sc-for list="{{step.lines}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding-top: 8px; border-top: 1px solid #EFEADF"><span style="color: #34507F">{{l.label}}</span><span class="num" style="text-align: right; color: {{l.color}}">{{l.value}}</span></div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: {{step.noteColor}}">{{step.note}}</p>
+</div>
+<div style="padding: 16px 20px 22px">
+<button type="button" onClick="{{next}}" style="width: 100%; min-height: 50px; border: 0; border-radius: 14px; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; background: {{skin.actionBg}}; color: {{skin.actionFg}}">{{step.action}}</button>
+</div>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{prev}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 18px; border-radius: 10px; border: 1px solid #E7E0CF; background: #fff; color: #0B1B3A; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap">Back</button>
+<span class="num" style="font-size: 14px; color: #34507F">{{pos}}</span>
+<button type="button" onClick="{{next}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 18px; border-radius: 10px; border: 1px solid transparent; background: #0B1B3A; color: #FAF8F3; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap">Next</button>
+</div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,280px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sc: 'standard', i: 0 }; }
+  renderVals() {
+    const wipe = {
+      time: '00:05', title: 'Login wiped', description: "Today's broker access is deleted from memory. Nothing can trade overnight without you.", screen: 'app',
+      heading: 'Access ended for today', lines: [{ label: 'Broker login', value: 'Deleted' }, { label: 'Long-term holdings', value: 'Stay in your account' }, { label: 'Next check-in', value: '08:15' }],
+      note: 'No one can trade in your account until you allow it again.', action: 'Start again'
+    };
+    const scenarios = [
+      {
+        id: 'standard', label: 'Normal day', intro: 'About 10 seconds of your time. Everything else runs on its own.',
+        steps: [
+          { time: '08:15', title: 'Morning reminder', description: 'A WhatsApp link asks you to start the day. No copying codes, no server.', screen: 'whatsapp',
+            heading: 'Good morning. Ready to trade today?', lines: [{ label: 'Capital', value: '₹1,00,000' }, { label: 'Strategies on', value: '2 of 9' }, { label: 'Daily loss limit', value: '₹2,000' }],
+            note: 'Skip it and your pod simply stays off today.', action: 'Start today' },
+          { time: '08:16', title: 'Confirm on your broker', description: 'You enter your own PIN or TOTP on Dhan, Zerodha or Upstox. We never see it.', screen: 'broker',
+            heading: 'Allow Isomorph One to place orders today?', lines: [{ label: 'Can place orders', value: 'Yes', tone: 'profit' }, { label: 'Can withdraw money', value: 'No', tone: 'loss' }, { label: 'Access ends', value: 'Tonight, 00:05' }],
+            note: 'This screen belongs to your broker, not to Isomorph.', action: 'Allow for today' },
+          { time: '08:55', title: 'Pre-flight check', description: 'Five checks run before the market opens, so nothing fails mid-trade.', screen: 'app',
+            heading: 'All 5 checks passed', lines: [{ label: 'Broker login', value: 'Valid', tone: 'profit' }, { label: 'Cash and collateral', value: 'Enough (50:50 rule)', tone: 'profit' }, { label: 'Daily loss limit', value: '₹2,000 set' }, { label: 'Market conditions', value: 'Normal' }, { label: 'Leftover positions', value: 'None' }],
+            note: 'Ready for 09:15. You can pause any time.', action: 'Got it' },
+          { time: '09:15', title: 'Day trading', description: 'Stock and index strategies trade. Each trade shows up in your broker app with a reason.', screen: 'app',
+            heading: 'Bought 57 COFORGE', lines: [{ label: 'Why', value: '3.8× volume, deal filing' }, { label: 'Stop', value: '−1.25%' }, { label: 'Now', value: '+₹854', tone: 'profit' }],
+            note: '10:32 Skipped RELIANCE, saved ₹620.', noteTone: 'gold', action: 'See all trades' },
+          { time: '15:20', title: 'Day trades closed', description: 'Every intraday position is shut. Nothing on margin is held overnight.', screen: 'app',
+            heading: 'All intraday trades closed', lines: [{ label: 'Exits spread over', value: '14:56 to 15:02' }, { label: 'Open intraday', value: '0' }, { label: 'Day so far', value: '+₹1,072', tone: 'profit' }],
+            note: 'Long-term holdings stay as they are.', action: 'Next' },
+          { time: '15:30', title: 'Evening commodities', description: 'From ₹5 Lakh, the same morning login trades crude, natural gas, gold and silver on MCX.', screen: 'app',
+            heading: 'Evening session on', lines: [{ label: 'Session', value: '15:30 to 23:25' }, { label: 'All closed by', value: '23:20' }, { label: 'Held overnight', value: 'Long-term core only' }],
+            note: 'On the ₹1 Lakh plan this step is skipped.', action: 'Next' },
+          { time: '23:45', title: 'Nightly report', description: 'A plain-English summary arrives on WhatsApp, matched against your broker statement.', screen: 'whatsapp',
+            heading: 'Today: +₹860 after all charges', lines: [{ label: 'Net P&L after STT and charges', value: '+₹860', tone: 'profit' }, { label: 'Price lost to slippage', value: '−2.1 bps' }, { label: 'Traps skipped', value: '1, saved ₹620', tone: 'gold' }, { label: 'Tax ledger (ITR-3)', value: 'Updated' }],
+            note: 'Full report and tax records are in the app.', action: 'Open report' },
+          wipe
+        ]
+      },
+      {
+        id: 'late', label: 'Late check-in', intro: 'You checked in at 09:38 instead of 08:15.',
+        steps: [
+          { time: '09:38', title: 'You check in late', description: 'You tap the WhatsApp link after the market has opened.', screen: 'whatsapp',
+            heading: 'Checked in at 09:38', lines: [{ label: 'Market opened', value: '09:15' }, { label: 'Missed', value: '23 minutes' }, { label: 'Pod', value: 'Starting now', tone: 'profit' }],
+            note: 'Late is fine. Nothing is lost by waiting.', action: 'Next' },
+          { time: '09:38', title: 'Missed trades are skipped', description: 'The 09:20 index signal is marked as skipped. The pod never chases old morning prices.', screen: 'app',
+            heading: '09:20 index signal skipped', lines: [{ label: 'Reason', value: 'Checked in late' }, { label: 'Chase the old price', value: 'Never' }, { label: 'Money at risk', value: '₹0' }],
+            note: 'Buying late at a worse price is how most losses start.', noteTone: 'gold', action: 'Next' },
+          { time: '09:40', title: 'The rest of the day runs', description: 'Every later window switches on straight away.', screen: 'app',
+            heading: 'Remaining sessions on', lines: [{ label: 'Stock picking', value: '09:40 to 13:00' }, { label: 'Long-term core check', value: '15:15' }, { label: 'Evening commodities', value: '15:30 to 23:25' }],
+            note: 'Your nightly report shows what was skipped and why.', action: 'Next' },
+          wipe
+        ]
+      },
+      {
+        id: 'margin', label: 'Margin is short', intro: 'You withdrew ₹10 Lakh yesterday from a ₹50 Lakh account.',
+        steps: [
+          { time: '08:55', title: 'Shortfall found', description: 'The pre-flight check sees less cash than your plan expects.', screen: 'app',
+            heading: 'Margin is 20% short', lines: [{ label: 'Plan expects', value: '₹50,00,000' }, { label: 'Available today', value: '₹40,00,000' }, { label: 'Short by', value: '−20%', tone: 'loss' }],
+            note: 'Nothing has traded yet.', action: 'Next' },
+          { time: '08:55', title: 'Every strategy scales down', description: 'All nine strategies shrink their order sizes to 0.80× before the open.', screen: 'app',
+            heading: 'Auto-scaled to 0.80×', lines: [{ label: 'Strategies resized', value: '9 of 9' }, { label: 'Orders rejected mid-trade', value: '0', tone: 'profit' }, { label: 'Daily loss limit', value: '₹80,000 (2%)' }],
+            note: 'Without this, orders would bounce halfway through a trade.', action: 'Next' },
+          { time: '09:00', title: 'You see it before the open', description: 'The change is shown on your pre-flight screen, in plain words.', screen: 'app',
+            heading: 'Trading at 0.80× today', lines: [{ label: 'Live margin', value: '₹40 Lakh' }, { label: 'Back to full size', value: 'When cash returns' }, { label: 'Action needed', value: 'None' }],
+            note: 'Add funds any time and tomorrow runs at full size.', action: 'Next' },
+          wipe
+        ]
+      },
+      {
+        id: 'manual', label: 'You sell yourself', intro: 'You sold a position yourself in your broker app.',
+        steps: [
+          { time: '10:42', title: 'You sell in your broker app', description: 'You close the COFORGE position by hand.', screen: 'broker',
+            heading: 'Sold 57 COFORGE', lines: [{ label: 'Placed by', value: 'You' }, { label: 'Time', value: '10:42:06' }, { label: 'Position now', value: '0 shares' }],
+            note: 'Your account, your call. The pod respects it.', action: 'Next' },
+          { time: '10:42', title: 'Caught in 3.2 seconds', description: 'The 5-second sync with your broker sees the position is gone.', screen: 'app',
+            heading: 'Manual exit detected', lines: [{ label: 'Detected in', value: '3.2 s' }, { label: "Pod's stop order", value: 'Cancelled' }, { label: 'Accidental short', value: 'Never opened', tone: 'profit' }],
+            note: 'Logged as a manual override in your nightly report.', action: 'Next' },
+          wipe
+        ]
+      }
+    ];
+    const screenChrome = {
+      whatsapp: { app: 'Isomorph One', sub: 'WhatsApp', icon: 'I1' },
+      broker: { app: 'Your broker', sub: 'Secure login', icon: 'B' },
+      app: { app: 'Isomorph One', sub: 'Your pod', icon: 'I1' }
+    };
+    const skins = {
+      whatsapp: { screenBg: '#ECE5DD', barBg: '#075E54', barFg: '#fff', barBorder: '0', iconBg: '#FAF8F3', iconFg: '#0B1B3A', actionBg: '#25D366', actionFg: '#0B1B3A' },
+      broker: { screenBg: '#F4F6FA', barBg: '#fff', barFg: '#0B1B3A', barBorder: '1px solid #E2E8F0', iconBg: '#1E40AF', iconFg: '#fff', actionBg: '#1E40AF', actionFg: '#fff' },
+      app: { screenBg: '#FAF8F3', barBg: '#0B1B3A', barFg: '#FAF8F3', barBorder: '0', iconBg: '#D4A537', iconFg: '#0B1B3A', actionBg: '#D4A537', actionFg: '#0B1B3A' }
+    };
+    const tone = (t, fallback) => ({ profit: '#15803D', loss: '#B91C1C', gold: '#8E6822' })[t] || fallback;
+
+    const st = this.state || {};
+    const scenarioId = st.sc ?? 'standard';
+    const scenario = scenarios.find((s) => s.id === scenarioId) || scenarios[0];
+    const list = scenario.steps;
+    const total = list.length;
+    const index = Math.min(st.i ?? 0, total - 1);
+    const cur = list[index];
+
+    const scenarioOptions = scenarios.map((s) => {
+      const on = s.id === scenario.id;
+      return { label: s.label, pressed: on ? 'true' : 'false', bg: on ? '#0B1B3A' : '#fff', border: on ? '#0B1B3A' : '#E7E0CF', fg: on ? '#FAF8F3' : '#0B1B3A', pick: () => this.setState({ sc: s.id, i: 0 }) };
+    });
+    const steps = list.map((s, j) => ({
+      time: s.time, title: s.title, description: s.description,
+      current: j === index ? 'step' : 'false',
+      rail: j === index ? '#D4A537' : (j < index ? '#0B1B3A' : '#E7E0CF'),
+      bg: j === index ? '#F3EFE5' : 'transparent',
+      timeColor: j === index ? '#8E6822' : '#34507F',
+      pick: () => this.setState({ i: j })
+    }));
+    const step = {
+      heading: cur.heading, note: cur.note, action: cur.action,
+      noteColor: tone(cur.noteTone, '#34507F'),
+      lines: cur.lines.map((l) => ({ label: l.label, value: l.value, color: tone(l.tone, '#0B1B3A') }))
+    };
+    return {
+      scenarioOptions, intro: scenario.intro, steps, step,
+      chrome: screenChrome[cur.screen], skin: skins[cur.screen],
+      phoneLabel: 'Phone screen at ' + cur.time + ': ' + cur.title,
+      pos: (index + 1) + ' of ' + total,
+      next: () => this.setState({ i: (index + 1) % total }),
+      prev: () => this.setState({ i: (index - 1 + total) % total })
+    };
+  }
+}
+</script>
+</body>
+</html>

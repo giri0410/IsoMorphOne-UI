@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sf-nav a{color:#0B1B3A}
+.sf-nav a:hover{color:#8E6822}
+.sf-logo:hover{color:#0B1B3A}
+a:focus-visible{outline:2px solid #D4A537;outline-offset:3px;border-radius:6px}
+</style>
+</helmet>
+<footer style="width: 100%; border-top: 1px solid #E7E0CF; background: #FAF8F3; font-family: Inter, sans-serif; font-size: 16px; line-height: 1.55; color: #0B1B3A">
+<div style="max-width: 1680px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 64px) 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+<a href="Home.dc.html" class="sf-logo" aria-label="Isomorph One, back to top" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; text-decoration: none; color: #0B1B3A">
+<svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display: block; flex: 0 0 auto">
+<path d="M32 8L52 19.5V42.5L32 54L12 42.5V19.5Z M12 19.5L32 31L52 19.5 M32 31V54" stroke="#0B1B3A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M32 54L38 44.5L42 46.5L47 34L52 19.5" stroke="#B4862A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path>
+<g fill="#0B1B3A" stroke="#FFFFFF" stroke-width="1.2">
+<circle cx="32" cy="8" r="2.6"></circle>
+<circle cx="12" cy="19.5" r="2.6"></circle>
+<circle cx="12" cy="42.5" r="2.6"></circle>
+<circle cx="52" cy="42.5" r="2.6"></circle>
+<circle cx="32" cy="31" r="2.6"></circle>
+</g>
+<g fill="#B4862A" stroke="#FFFFFF" stroke-width="1.2">
+<circle cx="32" cy="54" r="3.2"></circle>
+<circle cx="52" cy="19.5" r="4"></circle>
+</g>
+</svg>
+<span style="font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; line-height: 1; color: #0B1B3A; white-space: nowrap">Isomorph <span style="font-weight: 300; color: #8E6822">One</span></span>
+</a>
+<p style="margin: 0; font-size: 13px; color: #34507F">Investing in markets carries risk, including loss of capital. COILBREAK™ 1Y (+8.72%) and 3Y (+76.84%, max fall −10.07%) figures come from Nifty 500 daily backtests with a 6% LiquidBees sweep. APEX Best Shadow figures come from replays of 114–129 sessions. Multi-asset figures apply haircuts of 45%, 32% and 26% a year on the APEX, index and MCX sleeves. None of this guarantees future returns.</p>
+<p style="margin: 0; font-size: 13px; color: #34507F">Isomorph Quant Labs, {{year}}</p>
+</div>
+<nav aria-label="Footer" class="sf-nav" style="display: grid; grid-template-columns: repeat(2, minmax(140px, auto)); gap: 12px 48px; align-content: start; font-size: 15px">
+<a href="LivePod.dc.html" style="text-decoration: none">Live pod</a>
+<a href="Engine.dc.html" style="text-decoration: none">How it trades</a>
+<a href="Lab.dc.html" style="text-decoration: none">Fair fills and technology</a>
+<a href="Ritual.dc.html" style="text-decoration: none">Daily check-in</a>
+<a href="Home.dc.html#pricing" style="text-decoration: none">Pricing</a>
+<a href="Investors.dc.html" style="text-decoration: none">For investors</a>
+<a href="Home.dc.html#faq" style="text-decoration: none">Questions</a>
+</nav>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":280}}'>
+class Component extends DCLogic {
+  renderVals() { return { year: new Date().getFullYear() }; }
+}
+</script>
+</body>
+</html>

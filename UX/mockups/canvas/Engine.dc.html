@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it trades</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}a:hover{color:#8E6822}
+.ai-link{color:#D4A537}.ai-link:hover{color:#E0BF63}
+:focus-visible{outline:2px solid #D4A537;outline-offset:3px;border-radius:6px}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAF8F3; font-family: Inter, sans-serif; color: #0B1B3A; font-size: 16px; line-height: 1.55">
+<dc-import name="Nav" active="engine" hint-size="100%,81px"></dc-import>
+
+<section id="how-it-trades" aria-labelledby="how-title">
+<div style="max-width: 1680px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 64px) 40px; display: flex; flex-direction: column; gap: 14px">
+<h1 id="how-title" style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); letter-spacing: -0.035em; line-height: 1.06; max-width: 15em">One pool of money, working through three sessions a day.</h1>
+<p style="margin: 0; font-size: 19px; color: #34507F; max-width: 36em">Your capital moves between stocks in the day, commodities in the evening and long-term holdings overnight. Nothing bought with borrowed money is held overnight.</p>
+</div>
+
+<div aria-label="Key facts" style="background: #FFFFFF; border-top: 1px solid #E7E0CF; border-bottom: 1px solid #E7E0CF">
+<dl style="max-width: 1680px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column-reverse; gap: 4px"><dt style="font-size: 14px; color: #34507F">strategies across stocks, indices and commodities</dt><dd class="num" style="margin: 0; font-size: 30px">9</dd></div>
+<div style="display: flex; flex-direction: column-reverse; gap: 4px"><dt style="font-size: 14px; color: #34507F">audited 3-year backtest of the long-term core</dt><dd class="num" style="margin: 0; font-size: 30px; color: #15803D">+76.8%</dd></div>
+<div style="display: flex; flex-direction: column-reverse; gap: 4px"><dt style="font-size: 14px; color: #34507F">of your money held by us</dt><dd class="num" style="margin: 0; font-size: 30px">₹0</dd></div>
+<div style="display: flex; flex-direction: column-reverse; gap: 4px"><dt style="font-size: 14px; color: #34507F">average price lost per trade, with fair order routing</dt><dd class="num" style="margin: 0; font-size: 30px">−2.1 bps</dd></div>
+<div style="display: flex; flex-direction: column-reverse; gap: 4px"><dt style="font-size: 14px; color: #34507F">servers or static IPs you need. NSE-empanelled (NSE/INSP/77559)</dt><dd class="num" style="margin: 0; font-size: 30px">0</dd></div>
+</dl>
+</div>
+
+<div style="max-width: 1680px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 64px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<svg viewBox="0 0 240 240" role="img" aria-label="24-hour clock. {{cur.name}}, {{cur.hours}}." style="display: block; width: 320px; max-width: 100%; height: auto">
+<circle cx="120" cy="120" r="90" stroke="#EFEADF" stroke-width="18" fill="none"></circle>
+<sc-for list="{{arcs}}" as="a" hint-placeholder-count="3">
+<path d="{{a.d}}" fill="none" stroke-linecap="round" stroke="{{a.stroke}}" stroke-width="{{a.w}}" style="transition: stroke .25s ease, stroke-width .25s ease"></path>
+</sc-for>
+<g class="num" font-size="10" fill="#34507F" text-anchor="middle"><text x="120" y="14">00:00</text><text x="226" y="124">06:00</text><text x="120" y="236">12:00</text><text x="14" y="124">18:00</text></g>
+<circle cx="{{nx}}" cy="{{ny}}" r="7" fill="#FFFFFF" stroke="#0B1B3A" stroke-width="3"></circle>
+<text x="120" y="114" text-anchor="middle" font-family="Sora, sans-serif" font-weight="600" font-size="16" fill="#0B1B3A">{{cur.name}}</text>
+<text x="120" y="136" text-anchor="middle" class="num" font-size="12" fill="#8E6822">{{cur.hours}}</text>
+</svg>
+<p style="margin: -8px 0 0; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #34507F"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; border: 3px solid #0B1B3A"></span>Now <span class="num">{{nowText}}</span> IST. Live: {{liveName}}</p>
+<div role="tablist" aria-label="Trading sessions" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" id="tab-{{t.id}}" aria-selected="{{t.sel}}" aria-controls="session-panel" onClick="{{t.pick}}" style="font: 600 15px Inter, sans-serif; padding: 11px 18px; min-height: 44px; border-radius: 12px; cursor: pointer; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}"><span class="num">{{t.time}}</span> {{t.short}}<sc-if value="{{t.live}}" hint-placeholder-val="{{false}}"><span style="margin-left: 8px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: {{t.tagBg}}; color: {{t.tagFg}}; vertical-align: 1px">Live</span></sc-if></button>
+</sc-for>
+</div>
+</div>
+<div role="tabpanel" id="session-panel" aria-labelledby="tab-{{cur.id}}" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #8E6822">{{cur.hours}}</p>
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.025em; line-height: 1.12">{{cur.title}}</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 32em">{{cur.body}}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{cur.points}}" as="pt" hint-placeholder-count="3">
+<li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="display: block; margin-top: 3px"><path d="M4 14L8.5 9L11 11L16 5" stroke="#B4862A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{pt}}</span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-top: 1px solid #E7E0CF; border-bottom: 1px solid #E7E0CF">
+<div style="max-width: 1680px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 64px); display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -0.03em; line-height: 1.1">The four strategy groups</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 36em">Each group has its own job, its own market hours and a hard limit on how much money it can handle before fills get worse.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); column-gap: 48px; border-top: 1px solid #E7E0CF">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<article style="padding: 32px 32px 32px 0; border-bottom: 1px solid #E7E0CF; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-size: 15px; font-weight: 600; color: {{g.color}}">{{g.group}}</span><span class="num" style="font-size: 14px; color: #34507F">{{g.stat}}</span></div>
+<h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">{{g.name}}</h3>
+<p style="margin: 0; color: #34507F; max-width: 34em">{{g.detail}}</p>
+<dl style="margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px">
+<div><dt style="display: inline; color: #34507F">Available from </dt><dd class="num" style="display: inline; margin: 0; font-weight: 500">{{g.min}}</dd></div>
+<div><dt style="display: inline; color: #34507F">Capacity </dt><dd class="num" style="display: inline; margin: 0; font-weight: 500">{{g.capacity}}</dd></div>
+</dl>
+</article>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="max-width: 1680px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 64px)">
+<div style="background: #0B1B3A; color: #FAF8F3; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.025em; line-height: 1.12">An AI that explains, not just decides</h2>
+<p style="margin: 0; font-size: 17px; color: #B3C2DB; max-width: 34em">It reads exchange filings, trading volume and options positioning as they happen. When it enters, skips or changes an exit, it tells you why in about 15 words.</p>
+</div>
+<figure style="flex: 1 1 380px; min-width: 0; margin: 0; border: 1px solid rgba(212, 165, 55, .35); background: rgba(212, 165, 55, .08); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<figcaption style="font-size: 13px"><span class="num" style="color: #8399BF">10:32</span> <strong style="font-weight: 600; color: #D4A537">Skipped RELIANCE</strong></figcaption>
+<blockquote style="margin: 0; font-size: 15px; color: #E2E8F0">Volume only 1.82× and a 61% fake-out score. It reversed 1.45% in 15 minutes.</blockquote>
+<a class="ai-link" href="LivePod.dc.html" style="margin-top: 8px; align-self: flex-start; font-weight: 600; font-size: 14px">See the full signal feed</a>
+</figure>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,280px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2780}}'>
+class Component extends DCLogic {
+  state = { sel: null, tick: 0 };
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ tick: Date.now() }), 30000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const S = [
+      { id: 'nse', time: '09:15', short: 'Stock market', name: 'NSE day', hours: '09:15 to 15:25',
+        title: 'Day session: stocks and indices',
+        body: 'Stock picking and the three index strategies trade while NSE and BSE are open. Every intraday position is closed by 15:20.',
+        points: ['APEX Best Shadow trades liquid stocks with cash, not futures', 'Nifty, BankNifty and Sensex strategies work around their separate expiry days', 'Exits are spread across 14:56 to 15:02 so clients never all sell at once'],
+        arc: 'M177.9 188.9 A90 90 0 0 1 51.1 177.9' },
+      { id: 'mcx', time: '15:30', short: 'Commodities', name: 'MCX evening', hours: '15:30 to 23:30',
+        title: 'Evening session: commodities',
+        body: 'When Indian stocks close, the same capital trades crude oil, natural gas, gold and silver on MCX during US market hours.',
+        points: ['These moves are largely unrelated to Indian stocks, which smooths returns', 'Gold tends to rise when stocks sell off, acting as an automatic hedge', 'Natural gas is sized down because it swings much more than the others'],
+        arc: 'M47.2 172.9 A90 90 0 0 1 105.9 31.1' },
+      { id: 'core', time: '23:30', short: 'Overnight core', name: 'Core', hours: '23:30 to 09:15',
+        title: 'Overnight: the long-term core',
+        body: 'Only long-term holdings stay open overnight, bought with your own money. Cash that is not in use earns interest in the meantime.',
+        points: ['COILBREAK™ holds Nifty 500 stocks for weeks, with no leverage', 'About 82% of idle cash on average sits in LiquidBees, earning around 6.2% a year', 'From ₹20 Lakh, holdings can be pledged through CDSL to back day trades'],
+        arc: 'M110.6 30.5 A90 90 0 0 1 181.4 185.8' }
+    ];
+
+    // Current time in India, minutes after midnight.
+    let now = 0;
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      const get = (t) => { const p = parts.find((x) => x.type === t); return Number(p ? p.value : 0); };
+      now = get('hour') * 60 + get('minute');
+    } catch (e) {
+      const d = new Date();
+      now = (d.getUTCHours() * 60 + d.getUTCMinutes() + 330) % 1440;
+    }
+    // Gaps between sessions belong to the next one.
+    const liveId = (now >= 555 && now < 930) ? 'nse' : (now >= 930 && now < 1410) ? 'mcx' : 'core';
+    const pad = (n) => String(n).padStart(2, '0');
+    const nowText = pad(Math.floor(now / 60)) + ':' + pad(now % 60);
+    const angle = (now / 1440) * 2 * Math.PI;
+    const nx = (120 + 90 * Math.sin(angle)).toFixed(1);
+    const ny = (120 - 90 * Math.cos(angle)).toFixed(1);
+
+    const selId = (this.state && this.state.sel) ?? liveId;
+    const cur = S.find((x) => x.id === selId) || S[0];
+
+    const arcs = S.map((x) => ({ d: x.arc, stroke: x.id === cur.id ? '#B4862A' : '#B3C2DB', w: x.id === cur.id ? 18 : 12 }));
+    const tabs = S.map((x) => {
+      const on = x.id === cur.id;
+      return {
+        id: x.id, time: x.time, short: x.short,
+        sel: on ? 'true' : 'false',
+        border: on ? '#0B1B3A' : '#E7E0CF',
+        bg: on ? '#0B1B3A' : '#FFFFFF',
+        fg: on ? '#FAF8F3' : '#0B1B3A',
+        live: x.id === liveId,
+        tagBg: on ? 'rgba(74, 222, 128, .2)' : '#DCFCE7',
+        tagFg: on ? '#BBF7D0' : '#166534',
+        pick: () => this.setState({ sel: x.id })
+      };
+    });
+
+    const tone = { navy: '#1A2E51', profit: '#15803D', gold: '#8E6822' };
+    const G = [
+      { tone: 'navy', group: 'Stock picking', name: 'APEX Best Shadow', stat: 'Sharpe 3.19 in session replay',
+        detail: 'Ranks 218 liquid stocks by how fast open interest and price are moving. It only trades when opening volume is at least 2.92× normal and two trap filters agree. Each trade has a fixed 1.25% stop.',
+        minCapital: '₹1 Lakh', minNote: 'whole shares', capacity: '₹25 Lakh margin per client' },
+      { tone: 'profit', group: 'Long-term core', name: 'COILBREAK™ + LiquidBees', stat: '+76.8% over 3 years',
+        detail: 'Buys Nifty 500 stocks when their price range tightens before a breakout, and holds for weeks with no leverage. Idle cash earns interest in LiquidBees.',
+        minCapital: '₹1 Lakh', minNote: '', capacity: '₹500 Cr, max fall −10.1%' },
+      { tone: 'navy', group: 'Index trio', name: 'Nifty, BankNifty, Sensex', stat: 'NSE and BSE',
+        detail: 'Reads where large option sellers are positioned to judge whether the index is likely to be pushed up or held down, and exits near those levels.',
+        minCapital: '₹5 Lakh', minNote: 'BankNifty at ₹10 Lakh', capacity: '₹420 Cr' },
+      { tone: 'gold', group: 'Evening commodities', name: 'Crude, natural gas, gold, silver', stat: 'Until 23:30',
+        detail: 'Follows commodity momentum during the US session. Mini contracts are used first, moving to standard contracts as capital grows.',
+        minCapital: '₹5 Lakh', minNote: '', capacity: '₹480 Cr' }
+    ];
+    const groups = G.map((g) => ({ ...g, color: tone[g.tone], min: g.minCapital + (g.minNote ? ' (' + g.minNote + ')' : '') }));
+
+    return { cur, arcs, tabs, groups, nx, ny, nowText, liveName: (S.find((x) => x.id === liveId) || S[0]).name };
+  }
+}
+</script>
+</body>
+</html>

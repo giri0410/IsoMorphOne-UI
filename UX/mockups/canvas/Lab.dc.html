@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fair fills and technology</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1B3A}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}a:hover{color:#E0BF63}
+:focus-visible{outline:2px solid #D4A537;outline-offset:3px;border-radius:6px}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.bar{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion: reduce){.bar{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0B1B3A; font-family: Inter, sans-serif; color: #FAF8F3; font-size: 16px; line-height: 1.55">
+<dc-import name="Nav" active="lab" hint-size="100%,81px"></dc-import>
+
+<section id="fair-fills" aria-labelledby="fair-fills-title" style="background: #0B1B3A; color: #FAF8F3; padding: 40px 0 64px; border-top: 1px solid rgba(245, 234, 203, .12)">
+
+<section style="max-width: 1680px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #D4A537">For developers, quants and due diligence</p>
+<h1 id="fair-fills-title" style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.035em">Engineered so 500 clients never eat each other's fills.</h1>
+<p style="margin: 0; font-size: 18px; color: #B3C2DB; max-width: 36em">When the same signal reaches many accounts, the order in which they trade decides who pays more. Pick a signal and run the test to see the difference.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{run}}" disabled="{{ran}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 15px 24px; border-radius: 12px; border: 1px solid transparent; font: 600 16px Inter, sans-serif; white-space: nowrap; cursor: pointer; background: #D4A537; color: #0B1B3A">{{runLabel}}</button>
+<sc-if value="{{ran}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{reset}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 15px 24px; border-radius: 12px; border: 1px solid rgba(245, 234, 203, .35); font: 600 16px Inter, sans-serif; white-space: nowrap; cursor: pointer; background: transparent; color: #FAF8F3">Reset</button></sc-if>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 24px">
+<div role="group" aria-label="Signal to test" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{signals}}" as="s" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="min-height: 36px; padding: 8px 14px; font: 500 14px Inter, sans-serif; border-radius: 999px; cursor: pointer; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 14px; color: #8399BF">{{signal.detail}}, sent to 100 clients at once</span>
+</div>
+
+<div aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 24px">
+<sc-for list="{{sides}}" as="sd" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; min-width: 0; padding: 32px; gap: 18px; border-radius: 20px; background: {{sd.bg}}; border: {{sd.border}}">
+<div style="display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap">
+<div>
+<p style="margin: 0; font-size: 14px; color: #8399BF">{{sd.who}}</p>
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">{{sd.title}}</h2>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end">
+<span class="num" style="font-size: 28px; letter-spacing: -0.02em; min-height: 1.2em; color: {{sd.totalColor}}">{{sd.total}}</span>
+<span style="font-size: 12px; color: #8399BF">average lost per trade</span>
+</div>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{sd.rows}}" as="r" hint-placeholder-count="4">
+<li>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; color: #D9E1EE"><span>{{r.label}}</span><span class="num">{{r.value}}</span></div>
+<div style="height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden"><div class="bar" style="height: 8px; border-radius: 999px; width: {{r.width}}; background: {{r.color}}"></div></div>
+</li>
+</sc-for>
+</ul>
+<p style="margin: 0; font-size: 13px; color: #8399BF">{{sd.note}}</p>
+</div>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #8399BF">1 bps = 0.01% of the trade value. Simulated with ₹1.8 Cr of combined demand from 100 clients.</p>
+</section>
+
+<section style="max-width: 1680px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">How an order reaches your account</h2>
+</div>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px">
+<li style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid #D4A537"><span class="num" style="color: #D4A537; font-size: 14px">1</span><h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px">Signal and AI</h3><p style="margin: 0; font-size: 15px; color: #B3C2DB">Nine strategies and the AI catalyst engine send each trade idea to one central queue.</p></li>
+<li style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid #D4A537"><span class="num" style="color: #D4A537; font-size: 14px">2</span><h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px">Depth check and waves</h3><p style="margin: 0; font-size: 15px; color: #B3C2DB">Demand from all clients is added up and checked against the order book, then split into fair waves.</p></li>
+<li style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid #D4A537"><span class="num" style="color: #D4A537; font-size: 14px">3</span><h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px">Your broker's approved route</h3><p style="margin: 0; font-size: 15px; color: #B3C2DB">Orders go through your broker's empanelled API, tagged with the exchange algo ID.</p></li>
+<li style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid #D4A537"><span class="num" style="color: #D4A537; font-size: 14px">4</span><h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px">Login kept in memory only</h3><p style="margin: 0; font-size: 15px; color: #B3C2DB">Your daily login token lives in memory and is wiped at 00:05. A 5-second sync stops clashes if you trade by hand.</p></li>
+</ol>
+</section>
+
+<section style="max-width: 1680px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">Capacity per strategy</h2>
+<p style="margin: 0; font-size: 15px; color: #B3C2DB">New clients are only added while a strategy has room, so existing clients keep getting good prices.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{capacity}}" as="c" hint-placeholder-count="5">
+<li>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; color: #D9E1EE"><span>{{c.name}}</span><span class="num">{{c.value}}</span></div>
+<div style="height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden"><div class="bar" style="height: 8px; border-radius: 999px; width: {{c.width}}; background: {{c.color}}"></div></div>
+</li>
+</sc-for>
+</ul>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; padding: 32px; gap: 18px; border-radius: 20px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(245, 234, 203, .14)">
+<div style="display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">Fleet status</h2>
+<span role="status" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #B3C2DB"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{pillDot}}"></span>{{pillText}}</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<div><dt style="font-size: 13px; color: #8399BF">Pods ready</dt><dd class="num" style="margin: 0; font-size: 26px">{{armed}} <span style="font-size: 12px; color: #8399BF">+7 checked in late</span></dd></div>
+<div><dt style="font-size: 13px; color: #8399BF">Linked capital</dt><dd class="num" style="margin: 0; font-size: 26px">₹34.8 Cr</dd></div>
+</dl>
+<ul style="list-style: none; margin: 0; padding: 0; font-size: 14px">
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(245, 234, 203, .12); color: #D9E1EE"><span>Dhan</span><span class="num">46 accounts, 31 ms</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(245, 234, 203, .12); color: #D9E1EE"><span>Zerodha</span><span class="num">28 accounts, 42 ms</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(245, 234, 203, .12); color: #D9E1EE"><span>Upstox, Fyers, Nuvama</span><span class="num">26 accounts, 40 ms</span></li>
+</ul>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 8px">
+<p style="margin: 0; font-size: 15px; color: #B3C2DB">{{stopText}}</p>
+<sc-if value="{{running}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{halt}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 18px; border-radius: 10px; border: 1px solid rgba(248, 113, 113, .5); font: 600 15px Inter, sans-serif; white-space: nowrap; cursor: pointer; background: rgba(248, 113, 113, .08); color: #FCA5A5">Test emergency stop</button></sc-if>
+<sc-if value="{{stopped}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{resume}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 18px; border-radius: 10px; border: 1px solid rgba(245, 234, 203, .35); font: 600 15px Inter, sans-serif; white-space: nowrap; cursor: pointer; background: transparent; color: #FAF8F3">Resume all</button></sc-if>
+</div>
+</div>
+</section>
+
+</section>
+
+<dc-import name="Footer" hint-size="100%,280px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2180}}'>
+class Component extends DCLogic {
+  state = { ran: false, signalId: 'coforge', stopped: false };
+  renderVals() {
+    const st = this.state || {};
+    const ran = !!st.ran;
+    const stopped = !!st.stopped;
+    const signalId = st.signalId ?? 'coforge';
+    const FILL_SCALE = 70;
+    const barColor = { amber: '#F59E0B', red: '#F87171', teal: '#5EEAD4', gold: '#D4A537', blue: '#93C5FD', green: '#4ADE80' };
+    const bps = (v) => v.toFixed(1).replace('-', '−') + ' bps';
+
+    const testSignals = [
+      { id: 'coforge', label: 'COFORGE stock', detail: 'Stock picking, buy at ₹1,742.50' },
+      { id: 'nifty', label: 'Nifty 25700 call', detail: 'Index trio, buy at ₹184.20' },
+      { id: 'trent', label: 'TRENT delivery', detail: 'Long-term core, buy at ₹6,420.00' }
+    ];
+    const signal = testSignals.find((t) => t.id === signalId) || testSignals[0];
+    const signals = testSignals.map((t) => {
+      const on = t.id === signal.id;
+      return {
+        label: t.label, pressed: on ? 'true' : 'false',
+        border: on ? '#D4A537' : 'rgba(245, 234, 203, .2)',
+        bg: on ? '#D4A537' : 'transparent',
+        fg: on ? '#0B1B3A' : '#E2E8F0',
+        pick: () => this.setState({ signalId: t.id, ran: false })
+      };
+    });
+
+    const fillComparison = [
+      { who: 'Typical retail algo app', title: 'Every client fires a market order at once', total: -38.4, good: false,
+        rows: [['Clients 1–20 buy at the best price', -9, 'amber'], ['Clients 21–60 reach the third price level', -36, 'red'], ['Clients 61–100 reach the fifth price level', -68, 'red'], ['Everyone sells at exactly 15:00:00', -24, 'red']],
+        note: 'All 100 clients hit the same sell queue at 10:04:00.000. The last group pays 0.68% more, then everyone sells together at 15:00.' },
+      { who: 'Isomorph One', title: 'Fair queue, limit orders and overflow', total: -2.1, good: true,
+        rows: [['Wave 1: ₹1L–₹5L clients, fair queue', -1.4, 'teal'], ['Wave 2: 3 seconds later, second broker pool', -2.0, 'teal'], ['Wave 3: large clients, limit capped at +0.12%', -2.6, 'gold'], ['Exits spread randomly from 14:56 to 15:02', -0.8, 'teal']],
+        note: 'The router splits ₹1.8 Cr of combined demand across two broker pools, never pays more than 0.12% above market, and staggers exits.' }
+    ];
+    const sides = fillComparison.map((s) => ({
+      who: s.who, title: s.title, note: s.note,
+      bg: s.good ? '#13233F' : 'rgba(255, 255, 255, .04)',
+      border: s.good ? '2px solid #D4A537' : '1px solid rgba(245, 234, 203, .14)',
+      totalColor: s.good ? '#D4A537' : '#F87171',
+      total: ran ? bps(s.total) : '—',
+      rows: s.rows.map(([label, v, tone]) => ({
+        label, value: ran ? bps(v) : '',
+        width: (ran ? Math.min(100, (Math.abs(v) / FILL_SCALE) * 100) : 0) + '%',
+        color: barColor[tone]
+      }))
+    }));
+
+    const capacity = [
+      { name: 'APEX stock options (older version)', value: '94%, waitlist only', pct: 94, tone: 'red' },
+      { name: 'APEX Best Shadow (cash stocks)', value: '36%, ₹18 Cr of ₹50 Cr', pct: 36, tone: 'teal' },
+      { name: 'Index trio', value: '13%, ₹53 Cr of ₹420 Cr', pct: 13, tone: 'blue' },
+      { name: 'MCX evening commodities', value: '12%, ₹51 Cr of ₹480 Cr', pct: 12, tone: 'gold' },
+      { name: 'COILBREAK™ long-term core', value: '4%, ₹20 Cr of ₹500 Cr', pct: 4, tone: 'green' }
+    ].map((c) => ({ name: c.name, value: c.value, width: c.pct + '%', color: barColor[c.tone] }));
+
+    return {
+      ran, signal, signals, sides, capacity,
+      runLabel: ran ? 'Test complete' : 'Run the 100-client test',
+      run: () => this.setState({ ran: true }),
+      reset: () => this.setState({ ran: false }),
+      stopped, running: !stopped,
+      armed: stopped ? 0 : 88,
+      pillText: stopped ? 'All pods paused' : '98.7% in sync',
+      pillDot: stopped ? '#B3C2DB' : '#22C55E',
+      stopText: stopped ? 'Test stop sent. All 100 pods are paused.' : 'One switch pauses every pod within a second.',
+      halt: () => this.setState({ stopped: true }),
+      resume: () => this.setState({ stopped: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

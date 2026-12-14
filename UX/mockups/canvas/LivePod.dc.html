@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live pod demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:#8E6822}
+a.pod-cta:hover{border-color:#D4A537 !important;color:#F5EACB}
+:focus-visible{outline:2px solid #D4A537;outline-offset:3px;border-radius:6px}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+@media (max-width: 1000px){.pod-side{position:static !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAF8F3; font-family: Inter, system-ui, sans-serif; color: #0B1B3A; font-size: 16px; line-height: 1.55">
+<dc-import name="Nav" active="pod" hint-size="100%,81px"></dc-import>
+
+<div style="background: #F3EFE5; border-top: 1px solid #E7E0CF; border-bottom: 1px solid #E7E0CF">
+<section id="live-pod" aria-labelledby="live-pod-title" style="padding-top: 96px">
+
+<div style="max-width: 1680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px) 32px; display: flex; flex-direction: column; gap: 28px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="live-pod-title" style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.035em">See a live pod</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 36em">A demo of what a client sees on a normal trading day. Pick a starting capital to see how the numbers scale.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center">
+<div role="group" aria-label="Starting capital" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tierOpts }}" as="t" hint-placeholder-count="7">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="cursor: pointer; font: 500 14px Inter, system-ui, sans-serif; min-height: 36px; padding: 8px 14px; border-radius: 999px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}"><span class="num">{{ t.short }}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span role="status" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 9px 14px; border-radius: 999px; background: {{ status.bg }}; color: {{ status.fg }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ status.dot }}"></span>{{ status.text }}</span>
+<button type="button" onClick="{{ togglePause }}" style="display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font: 600 14px Inter, system-ui, sans-serif; min-height: 36px; padding: 8px 14px; border-radius: 10px; border: 1px solid #E7E0CF; background: #fff; color: #0B1B3A; white-space: nowrap">{{ pauseLabel }}</button>
+</div>
+</div>
+</div>
+
+<div style="max-width: 1680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px) 96px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; box-sizing: border-box">
+
+<div style="flex: 2 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1px; background: #E7E0CF; border: 1px solid #E7E0CF; border-radius: 20px; overflow: hidden">
+<div style="background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<dt style="font-size: 14px; color: #34507F">Capital in your pod</dt>
+<dd class="num" style="margin: 0; font-size: 24px; letter-spacing: -0.02em">{{ tier.capital }}</dd>
+<dd style="margin: 0; font-size: 13px; line-height: 1.45; color: #34507F">{{ tier.plan }}, {{ tier.priceShort }}. {{ tier.engines }} of 9 strategies on.</dd>
+</div>
+<div style="background: #F0FDF4; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<dt style="font-size: 14px; color: #34507F">{{ perf.label }} result before tax <span class="num" style="color: #15803D; margin-left: 6px">{{ perf.podPct }}</span></dt>
+<dd class="num" style="margin: 0; font-size: 24px; letter-spacing: -0.02em; color: #15803D">{{ gain }}</dd>
+<sc-if value="{{ hasPostTax }}" hint-placeholder-val="{{ true }}">
+<dd style="margin: 0; font-size: 13px; line-height: 1.45; color: #34507F">After tax: <span class="num">{{ postTax }}</span> (Nifty 500: <span class="num">{{ postTaxIndex }}</span>)</dd>
+</sc-if>
+<sc-if value="{{ noPostTax }}" hint-placeholder-val="{{ false }}">
+<dd style="margin: 0; font-size: 13px; line-height: 1.45; color: #34507F">Ahead of the Nifty 500 by <span class="num">{{ alpha }}</span></dd>
+</sc-if>
+</div>
+<div style="background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<dt style="font-size: 14px; color: #34507F">Daily loss limit</dt>
+<dd class="num" style="margin: 0; font-size: 24px; letter-spacing: -0.02em">{{ lossLimit }} <span style="font-size: 16px; color: #34507F">(2%)</span></dd>
+<dd style="margin: 0; font-size: 13px; line-height: 1.45; color: #34507F">{{ lossNote }}</dd>
+<div role="img" aria-label="0% of the daily loss limit used today" style="height: 8px; border-radius: 999px; background: rgba(11, 27, 58, .08); overflow: hidden"><div style="height: 8px; width: {{ lossUsedPct }}; border-radius: 999px; background: #D4A537"></div></div>
+</div>
+</dl>
+
+<div style="background: #fff; border: 1px solid #E7E0CF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start">
+<div>
+<h3 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">Your pod against the Nifty 500</h3>
+<p style="margin: 0; font-size: 14px; color: #34507F">Hover or tap the chart to see each month. Ahead by <span class="num" style="color: #8E6822">{{ alpha }}</span> over {{ perf.span }}.</p>
+</div>
+<div role="group" aria-label="Time range" style="display: flex; flex-wrap: wrap; background: #F3EFE5; border-radius: 12px; padding: 4px">
+<sc-for list="{{ rangeOpts }}" as="r" hint-placeholder-count="2">
+<button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="cursor: pointer; font: 600 14px Inter, system-ui, sans-serif; min-height: 36px; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent; color: #0B1B3A; background: {{ r.bg }}; box-shadow: {{ r.shadow }}">{{ r.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px">
+<div aria-hidden="true" style="position: relative; min-width: 64px; height: 240px">
+<span class="num" style="position: absolute; right: 0; top: {{ chart.yTopPos }}; transform: translateY(-50%); font-size: 13px; color: #34507F; white-space: nowrap">{{ chart.yTop }}</span>
+<span class="num" style="position: absolute; right: 0; top: {{ chart.yBasePos }}; transform: translateY(-50%); font-size: 13px; color: #34507F; white-space: nowrap">{{ chart.yBase }}</span>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div tabindex="0" role="group" aria-label="{{ chart.aria }}" onMouseMove="{{ onChartMove }}" onMouseDown="{{ onChartMove }}" onMouseLeave="{{ onChartLeave }}" onKeyDown="{{ onChartKey }}" onBlur="{{ onChartLeave }}" style="position: relative; height: 240px; cursor: crosshair; touch-action: pan-y; border-radius: 6px">
+<svg viewBox="0 0 560 170" preserveAspectRatio="none" aria-hidden="true" style="width: 100%; height: 240px; display: block">
+<defs><linearGradient id="podFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4A537" stop-opacity="0.22"></stop><stop offset="1" stop-color="#D4A537" stop-opacity="0"></stop></linearGradient></defs>
+<path d="M0 42.5H560 M0 85H560 M0 127.5H560" stroke="#EFEADF" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+<path d="{{ chart.fill }}" fill="url(#podFill)"></path>
+<path d="{{ chart.index }}" stroke="#8399BF" stroke-width="1.5" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{ chart.pod }}" stroke="#B4862A" stroke-width="2.5" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<sc-if value="{{ chart.hovering }}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; top: 0; bottom: 0; left: {{ chart.podLeft }}; width: 1px; background: #B3C2DB; pointer-events: none"></span>
+</sc-if>
+<span style="position: absolute; left: {{ chart.idxLeft }}; top: {{ chart.idxTop }}; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; background: #8399BF; pointer-events: none; box-sizing: border-box"></span>
+<span style="position: absolute; left: {{ chart.podLeft }}; top: {{ chart.podTop }}; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; background: #B4862A; pointer-events: none; box-sizing: border-box"></span>
+<sc-if value="{{ chart.hovering }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 4px; left: {{ chart.podLeft }}; transform: {{ chart.tipShift }}; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 10px; background: #0B1B3A; color: #FAF8F3; font-size: 13px; white-space: nowrap; pointer-events: none; box-shadow: 0 8px 20px -8px rgba(11, 27, 58, .5)">
+<span style="font-weight: 600">{{ chart.month }}</span>
+<span class="num"><i style="display: inline-block; width: 10px; height: 0; margin-right: 8px; vertical-align: middle; border-top: 3px solid #D4A537"></i>{{ chart.podVal }}</span>
+<span class="num"><i style="display: inline-block; width: 10px; height: 0; margin-right: 8px; vertical-align: middle; border-top: 2px dashed #8399BF"></i>{{ chart.idxVal }}</span>
+</div>
+</sc-if>
+</div>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 13px; color: #34507F"><span>{{ perf.from }}</span><span>{{ perf.to }}</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #34507F">
+<span style="display: inline-flex; align-items: center; gap: 8px"><i style="width: 18px; height: 0; border-top: 3px solid #B4862A; display: inline-block"></i>Your pod</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><i style="width: 18px; height: 0; border-top: 2px dashed #8399BF; display: inline-block"></i>Nifty 500</span>
+</div>
+</div>
+
+<div style="background: #fff; border: 1px solid #E7E0CF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start">
+<h3 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">Open positions, sized to your capital</h3>
+<span style="font-size: 14px; color: #34507F">Whole shares only. Limit orders, never more than 0.12% above market.</span>
+</div>
+<table style="width: 100%; border-collapse: separate; border-spacing: 0">
+<thead><tr>
+<th scope="col" style="width: 52%; text-align: left; padding: 14px 0; border-bottom: 1px solid #EFEADF; font-size: 13px; font-weight: 600; color: #34507F">Position</th>
+<th scope="col" style="width: 24%; text-align: left; padding: 14px 0; border-bottom: 1px solid #EFEADF; font-size: 13px; font-weight: 600; color: #34507F">Quantity</th>
+<th scope="col" style="width: 24%; text-align: left; padding: 14px 0; border-bottom: 1px solid #EFEADF; font-size: 13px; font-weight: 600; color: #34507F">Today</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ positions }}" as="p" hint-placeholder-count="3">
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 0; border-bottom: {{ p.edge }}; vertical-align: top; font-weight: 600"><div>{{ p.symbol }}</div><div style="font-size: 14px; font-weight: 400; color: #34507F">{{ p.source }}</div></th>
+<td class="num" style="text-align: left; padding: 14px 0; border-bottom: {{ p.edge }}; vertical-align: top">{{ p.qty }}</td>
+<td class="num" style="text-align: left; padding: 14px 0; border-bottom: {{ p.edge }}; vertical-align: top; color: #15803D">{{ p.pnl }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<div style="background: #FBF6E9; border: 1px solid #EBD597; color: #6B4F1C; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; color: #0B1B3A">Tonight's report, 23:45</h3>
+<p style="margin: 0">Your pod made <strong class="num">{{ dayNet }}</strong> after brokerage, STT and charges today. It took 3 trades and skipped 1 likely trap. No part of your loss limit was used, and your tax ledger is updated.</p>
+</div>
+</div>
+
+<aside class="pod-side" aria-label="Signals" style="flex: 1 1 340px; min-width: 0; background: #0B1B3A; color: #FAF8F3; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(22px, 2vw, 26px); line-height: 1.2; letter-spacing: -0.02em">Plain-English AI signals.<br><span style="color: #D4A537">Included from ₹799 a month.</span></h3>
+<p style="margin: 0; font-size: 15px; color: #B3C2DB">Every trade, every exchange filing it reacted to, every shift in option positions and every trap it skipped, explained in about 15 words.</p>
+</div>
+<div role="group" aria-label="Filter signals" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="cursor: pointer; font: 500 14px Inter, system-ui, sans-serif; min-height: 36px; padding: 8px 14px; border-radius: 999px; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }}</button>
+</sc-for>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ signals }}" as="s" hint-placeholder-count="4">
+<li style="padding: 16px 0; border-top: 1px solid rgba(245, 234, 203, .12); display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px">
+<span class="num" style="color: #8399BF">{{ s.time }}</span>
+<span style="font-weight: 600">{{ s.title }}</span>
+<span class="num" style="margin-left: auto; font-size: 12px; padding: 3px 8px; border-radius: 999px; background: {{ s.tagBg }}; color: {{ s.tagFg }}">{{ s.tag }}</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #B3C2DB">{{ s.text }}</p>
+</li>
+</sc-for>
+</ol>
+<a href="Ritual.dc.html" class="pod-cta" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 8px 14px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; border-radius: 10px; border: 1px solid rgba(245, 234, 203, .35); background: transparent; color: #FAF8F3">Preview the day, 08:15 to 23:45</a>
+</aside>
+</div>
+</section>
+</div>
+
+<dc-import name="Footer" hint-size="100%,280px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2010}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tierId: 'seed', range: '3y', filter: 'all', paused: false, hover: null }; }
+
+  // Formatting helpers, ported from src/lib/format.ts
+  inr(v) { const sign = v < 0 ? '−' : ''; return sign + '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN'); }
+  signedInr(v) { return v >= 0 ? '+' + this.inr(v) : this.inr(v); }
+  compactInr(v) {
+    const sign = v < 0 ? '−' : '';
+    const abs = Math.abs(v);
+    const body = abs >= 1e7 ? (abs / 1e7).toFixed(2) + ' Cr' : (abs / 1e5).toFixed(2) + 'L';
+    return sign + '₹' + body;
+  }
+
+  // Chart helpers, ported from src/data/performance.ts
+  pathPoints(path) { return Array.from(path.matchAll(/([\d.]+) ([\d.]+)/g)).map((m) => ({ x: Number(m[1]), y: Number(m[2]) })); }
+  valueAt(range, y) { return 100000 + (range.baseY - y) * range.rupeesPerUnit; }
+  monthLabel(range, i) {
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const total = range.start[1] + i;
+    return M[total % 12] + ' ' + (range.start[0] + Math.floor(total / 12));
+  }
+
+  renderVals() {
+    const st = this.state || {};
+    const tierId = st.tierId ?? 'seed';
+    const rangeId = st.range ?? '3y';
+    const filter = st.filter ?? 'all';
+    const paused = st.paused ?? false;
+    const hover = st.hover ?? null;
+    const W = 560, H = 170;
+
+    // src/data/tiers.ts
+    const tiers = [
+      { id: 'seed', short: '₹1L', capital: 1e5, scale: 1, plan: 'Seed plan', priceShort: '₹799 a month', engines: 2 },
+      { id: 'starter', short: '₹5L', capital: 5e5, scale: 5, plan: 'Core plan', priceShort: '₹3,499 a month', engines: 6 },
+      { id: 'full', short: '₹10L', capital: 1e6, scale: 10, plan: 'Core plan', priceShort: '₹3,499 a month', engines: 9 },
+      { id: 'stacked', short: '₹20L', capital: 2e6, scale: 20, plan: 'Core plan', priceShort: '₹3,499 a month', engines: 9 },
+      { id: 'hni50', short: '₹50L', capital: 5e6, scale: 50, plan: 'Private plan', priceShort: '1% + 15% above peak', engines: 9 },
+      { id: 'hni100', short: '₹1Cr', capital: 1e7, scale: 100, plan: 'Private plan', priceShort: '1% + 15% above peak', engines: 9 },
+      { id: 'family', short: '₹5Cr', capital: 5e7, scale: 500, plan: 'Family office', priceShort: '1% + 15% above peak', engines: 9 }
+    ];
+    const DAILY_LOSS_LIMIT = 0.02;
+
+    // src/data/performance.ts
+    const performance = {
+      '3y': { label: '3-year', from: 'Dec 2023', to: 'Dec 2026', podPct: '+114.8%', indexPct: '+35.0%', gainOnSeed: 114800, alphaOnSeed: 79800, baseY: 157.4, rupeesPerUnit: 114800 / (157.4 - 12.8), start: [2023, 11], postTaxEnd: 179000, postTaxIndexEnd: 135000,
+        pod: 'M0 157.4 L15.6 155.5 L31.1 151.1 L46.7 149.1 L62.2 147.3 L77.8 147.5 L93.3 145.4 L108.9 138.5 L124.4 133.8 L140 126.6 L155.6 122.3 L171.1 117.2 L186.7 112.8 L202.2 116.3 L217.8 114.7 L233.3 114.6 L248.9 114.6 L264.4 113.9 L280 113.5 L295.6 109.3 L311.1 103.2 L326.7 98 L342.2 94.2 L357.8 87.7 L373.3 86.7 L388.9 80.9 L404.4 74.5 L420 73.5 L435.6 59.7 L451.1 51.7 L466.7 39.5 L482.2 38.2 L497.8 37.5 L513.3 34.4 L528.9 29.7 L544.4 20.2 L560 12.8',
+        index: 'M0 157.4 L15.6 158.9 L31.1 164.8 L46.7 166.9 L62.2 153.8 L77.8 158.5 L93.3 153.9 L108.9 147.5 L124.4 158.4 L140 155.5 L155.6 141.1 L171.1 156.8 L186.7 157.2 L202.2 155.7 L217.8 160.4 L233.3 153.6 L248.9 151.6 L264.4 162.1 L280 152.4 L295.6 143.8 L311.1 132.2 L326.7 115.3 L342.2 108.8 L357.8 104.7 L373.3 115.2 L388.9 106 L404.4 109.5 L420 111.3 L435.6 121.2 L451.1 128 L466.7 130.4 L482.2 115 L497.8 132.2 L513.3 143.3 L528.9 138.5 L544.4 121.9 L560 113.3' },
+      '1y': { label: '1-year', from: 'Dec 2025', to: 'Dec 2026', podPct: '+35.4%', indexPct: '+0.2%', gainOnSeed: 35400, alphaOnSeed: 35200, baseY: 151.1, rupeesPerUnit: 35400 / (151.1 - 17.3), start: [2025, 11],
+        pod: 'M0 151.1 L46.7 145.4 L93.3 132.2 L140 126.2 L186.7 120.8 L233.3 121.4 L280 115.1 L326.7 94.4 L373.3 80.3 L420 58.7 L466.7 45.8 L513.3 30.5 L560 17.3',
+        index: 'M0 151.1 L46.7 155.6 L93.3 166 L140 168.5 L186.7 140.3 L233.3 154.4 L280 140.6 L326.7 121.4 L373.3 154.1 L420 145.4 L466.7 102.2 L513.3 149.3 L560 150.5' }
+    };
+
+    const tier = tiers.find((t) => t.id === tierId) || tiers[0];
+    const k = tier.scale;
+    const perf = performance[rangeId];
+    const lossLimit = tier.capital * DAILY_LOSS_LIMIT;
+    const lossUsed = 0;
+
+    // InspectableChart
+    const pod = this.pathPoints(perf.pod);
+    const index = this.pathPoints(perf.index);
+    const last = pod.length - 1;
+    const i = hover === null || hover > last ? last : hover;
+    const pctX = (p) => (p.x / W) * 100 + '%';
+    const pctY = (p) => (p.y / H) * 100 + '%';
+    const fmt = (v) => this.compactInr(v);
+    const podVal = fmt(this.valueAt(perf, pod[i].y) * k);
+    const idxVal = fmt(this.valueAt(perf, index[i].y) * k);
+    const month = this.monthLabel(perf, i);
+    const chart = {
+      pod: perf.pod, index: perf.index, fill: perf.pod + ' L' + W + ' ' + H + ' L0 ' + H + ' Z',
+      yTop: fmt(this.valueAt(perf, pod[last].y) * k), yTopPos: (pod[last].y / H) * 100 + '%',
+      yBase: fmt(100000 * k), yBasePos: (perf.baseY / H) * 100 + '%',
+      podLeft: pctX(pod[i]), podTop: pctY(pod[i]), idxLeft: pctX(index[i]), idxTop: pctY(index[i]),
+      hovering: hover !== null,
+      tipShift: 'translateX(' + (i > last * 0.7 ? '-100%' : i < last * 0.3 ? '0' : '-50%') + ')',
+      month, podVal, idxVal,
+      aria: 'Monthly value. Use left and right arrow keys. ' + month + ': pod ' + podVal + ', Nifty 500 ' + idxVal + '.'
+    };
+    const onChartMove = this.onChartMove || (this.onChartMove = (e) => {
+      const el = e && e.currentTarget;
+      if (!el || !el.getBoundingClientRect) return;
+      const r = el.getBoundingClientRect();
+      const n = this.pathPoints(performance[(this.state && this.state.range) || '3y'].pod).length - 1;
+      const x = ((e.clientX - r.left) / r.width) * W;
+      const h = Math.max(0, Math.min(n, Math.round((x / W) * n)));
+      if (!this.state || this.state.hover !== h) this.setState({ hover: h });
+    });
+    const onChartLeave = this.onChartLeave || (this.onChartLeave = () => { if (this.state && this.state.hover !== null) this.setState({ hover: null }); });
+    const onChartKey = (e) => {
+      const cur = hover === null ? last : i;
+      if (e.key === 'ArrowLeft') this.setState({ hover: Math.max(0, cur - 1) });
+      else if (e.key === 'ArrowRight') this.setState({ hover: Math.min(last, cur + 1) });
+      else if (e.key === 'Escape') this.setState({ hover: null });
+      else return;
+      e.preventDefault();
+    };
+
+    // src/data/signals.ts
+    const rupees = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const S = [
+      { time: '10:04', kind: 'trade', title: 'Bought', tag: () => 'COFORGE', text: 'Opening volume hit 3.84× normal, in line with a ₹420 Cr European deal filing. Four years of trap history say this pattern is clean (18% risk).' },
+      { time: '10:32', kind: 'skip', title: 'Skipped', tag: (s) => 'Saved ' + rupees(620 * s), text: 'RELIANCE looked like a breakout, but volume was only 1.82× and the fake-out score was 61%. It reversed 1.45% within 15 minutes.' },
+      { time: '11:15', kind: 'market', title: 'Market shift', tag: () => 'Nifty 25,700', text: 'Put sellers added 18.4 lakh contracts at 25,650, which tends to push the index up. Exit set at 25,800.' },
+      { time: '15:20', kind: 'trade', title: 'Closed', tag: () => 'All intraday', text: 'Every intraday trade was closed at a random moment between 14:56 and 15:02, so clients do not all sell at once.' }
+    ];
+    const TAG = { trade: ['rgba(74, 222, 128, .12)', '#4ADE80'], skip: ['rgba(212, 165, 55, .15)', '#E0BF63'], market: ['rgba(14, 165, 233, .15)', '#7DD3FC'] };
+    const signals = S.filter((s) => filter === 'all' || s.kind === filter).map((s) => ({ time: s.time, title: s.title, text: s.text, tag: s.tag(k), tagBg: TAG[s.kind][0], tagFg: TAG[s.kind][1] }));
+    const F = [{ id: 'all', label: 'All' }, { id: 'trade', label: 'Trades' }, { id: 'skip', label: 'Skipped' }, { id: 'market', label: 'Market shifts' }];
+    const filters = F.map((f) => {
+      const on = f.id === filter;
+      return { label: f.label, pressed: on ? 'true' : 'false', bg: on ? '#D4A537' : 'transparent', border: on ? '#D4A537' : 'rgba(245, 234, 203, .2)', fg: on ? '#0B1B3A' : '#E2E8F0', pick: () => this.setState({ filter: f.id }) };
+    });
+
+    const P = [
+      { symbol: 'COFORGE, intraday', source: 'Stock picking (APEX Best Shadow)', qty: 57, unit: 'shares', pnl: 854 },
+      { symbol: 'TRENT, delivery', source: 'Long-term core (COILBREAK™)', qty: 3, unit: 'shares', pnl: 212 },
+      { symbol: 'LIQUIDBEES', source: 'Idle cash earning ~6.2% a year', qty: 34, unit: 'units', pnl: 6 }
+    ];
+    const positions = P.map((p, n) => ({ symbol: p.symbol, source: p.source, qty: (p.qty * k).toLocaleString('en-IN') + ' ' + p.unit, pnl: this.signedInr(p.pnl * k), edge: n === P.length - 1 ? '0' : '1px solid #EFEADF' }));
+    const SEED_DAY_NET = 860;
+
+    const tierOpts = tiers.map((t) => {
+      const on = t.id === tier.id;
+      return { short: t.short, pressed: on ? 'true' : 'false', border: on ? '#0B1B3A' : '#E7E0CF', bg: on ? '#0B1B3A' : '#FFFFFF', fg: on ? '#FAF8F3' : '#0B1B3A', pick: () => this.setState({ tierId: t.id, hover: null }) };
+    });
+    const rangeOpts = [{ id: '1y', label: '1 year' }, { id: '3y', label: '3 years' }].map((r) => {
+      const on = r.id === rangeId;
+      return { label: r.label, pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 2px rgba(11, 27, 58, .08)' : 'none', pick: () => this.setState({ range: r.id, hover: null }) };
+    });
+
+    return {
+      tierOpts, rangeOpts, filters, signals, positions, chart,
+      onChartMove, onChartLeave, onChartKey,
+      tier: { capital: this.inr(tier.capital), plan: tier.plan, priceShort: tier.priceShort, engines: tier.engines },
+      perf: { label: perf.label, podPct: perf.podPct, from: perf.from, to: perf.to, span: perf.label === '3-year' ? '3 years' : '1 year' },
+      gain: this.signedInr(perf.gainOnSeed * k),
+      alpha: this.signedInr(perf.alphaOnSeed * k),
+      hasPostTax: !!perf.postTaxEnd, noPostTax: !perf.postTaxEnd,
+      postTax: this.compactInr((perf.postTaxEnd || 0) * k),
+      postTaxIndex: this.compactInr((perf.postTaxIndexEnd || 0) * k),
+      lossLimit: '−' + this.inr(lossLimit),
+      lossNote: tier.capital < 500000 ? 'Cash stocks only. No futures or options risk.' : 'Trading stops for the day if it is reached.',
+      lossUsedPct: Math.max(0, Math.min(100, (lossUsed / lossLimit) * 100)) + '%',
+      dayNet: this.signedInr(SEED_DAY_NET * k),
+      status: paused
+        ? { text: 'Paused. No new trades today', bg: '#FEF3C7', fg: '#92400E', dot: '#F59E0B' }
+        : { text: 'Trading in your Dhan account', bg: '#ECFDF5', fg: '#166534', dot: '#22C55E' },
+      pauseLabel: paused ? 'Resume trading' : 'Pause trading',
+      togglePause: () => this.setState({ paused: !paused })
+    };
+  }
+}
+</script>
+</body>
+</html>

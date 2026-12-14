@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For investors</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}a:hover{color:#8E6822}
+:focus-visible{outline:2px solid #D4A537;outline-offset:3px;border-radius:6px}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:4px 0 0}
+.rng::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,#D4A537 var(--pct),#E7E0CF var(--pct))}
+.rng::-moz-range-track{height:6px;border-radius:999px;background:linear-gradient(to right,#D4A537 var(--pct),#E7E0CF var(--pct))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#0B1B3A;border:3px solid #fff;box-shadow:0 1px 4px rgba(11,27,58,.3)}
+.rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#0B1B3A;border:3px solid #fff}
+.rng:focus-visible{outline:none}
+.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #FAF8F3,0 0 0 4px #D4A537}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAF8F3; font-family: Inter, system-ui, sans-serif; color: #0B1B3A; font-size: 16px; line-height: 1.55">
+<dc-import name="Nav" active="investors" hint-size="100%,81px"></dc-import>
+
+<div style="background: #F3EFE5; border-top: 1px solid #E7E0CF; border-bottom: 1px solid #E7E0CF">
+<section id="investors" aria-labelledby="investors-title">
+<div style="max-width: 1680px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #8E6822">For investors</p>
+<h2 id="investors-title" style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.035em">A ₹799-a-month wedge that grows into ₹5 Crore of high-water-mark AUM.</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 36em">Clients start small, see real trades in their own account, then add capital. Revenue moves from subscriptions to performance fees as they grow.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="{{deckUrl}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 15px 24px; border-radius: 12px; border: 1px solid transparent; background: #0B1B3A; color: #FAF8F3; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap">Open the investor deck</a>
+</div>
+</div>
+
+<dl style="margin: 0 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; padding: 24px 0; border-top: 1px solid #E7E0CF; border-bottom: 1px solid #E7E0CF">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<dt style="font-size: 14px; color: #34507F">Base running cost</dt>
+<dd class="num" style="margin: 0; font-size: 26px; letter-spacing: -0.02em">~₹15,000 a month</dd>
+<dd style="margin: 0; font-size: 13px; color: #34507F">India cloud, market data and WhatsApp</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<dt style="font-size: 14px; color: #34507F">Break-even</dt>
+<dd class="num" style="margin: 0; font-size: 26px; letter-spacing: -0.02em">{{breakEven}} Core clients</dd>
+<dd style="margin: 0; font-size: 13px; color: #34507F">At ₹3,499 a month each, after per-client costs</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<dt style="font-size: 14px; color: #34507F">Custody and capital risk</dt>
+<dd class="num" style="margin: 0; font-size: 26px; letter-spacing: -0.02em">₹0</dd>
+<dd style="margin: 0; font-size: 13px; color: #34507F">Client money never leaves their broker</dd>
+</div>
+</dl>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{path}}" as="g" hint-placeholder-count="3">
+<li style="display: flex">
+<div style="flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 32px; gap: 18px; border-radius: 20px; background: {{g.bg}}; border: {{g.border}}; color: {{g.fg}}">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: {{g.stepColor}}">{{g.step}}</p>
+<h2 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">{{g.title}}</h2>
+<p class="num" style="margin: 0; font-size: 20px">{{g.price}}</p>
+<p style="margin: 0; color: {{g.bodyColor}}">{{g.body}}</p>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+
+<div style="background: #F3EFE5; border-top: 1px solid #E7E0CF; border-bottom: 1px solid #E7E0CF">
+<div style="max-width: 1680px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">Revenue simulator</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 36em">Pick a stage or move the sliders. All figures are yearly, before tax.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div role="group" aria-label="Stage" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{stages}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="cursor: pointer; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 15px; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; min-width: 0; padding: 32px; gap: 28px; border-radius: 20px; background: #fff; border: 1px solid #E7E0CF">
+<sc-for list="{{sliders}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<label for="{{s.id}}" style="font-weight: 600">{{s.label}}</label>
+<output for="{{s.id}}" class="num" style="font-size: 22px">{{s.shown}}</output>
+</div>
+<span style="font-size: 13px; color: #34507F">{{s.hint}}</span>
+<input id="{{s.id}}" class="rng" type="range" min="0" max="{{s.max}}" step="1" value="{{s.value}}" style="--pct: {{s.pct}}" onChange="{{s.onChange}}">
+</div>
+</sc-for>
+</div>
+
+<div aria-live="polite" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1px; background: #E7E0CF; border: 1px solid #E7E0CF; border-radius: 20px; overflow: hidden">
+<div style="background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 14px; color: #34507F">Linked capital in client accounts</dt><dd class="num" style="margin: 0; font-size: 28px; letter-spacing: -0.02em">{{m.linkedAum}}</dd></div>
+<div style="background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 14px; color: #34507F">Fixed yearly revenue</dt><dd class="num" style="margin: 0; font-size: 28px; letter-spacing: -0.02em">{{m.fixedArr}}</dd></div>
+<div style="background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 14px; color: #34507F">Performance fees at 20% return</dt><dd class="num" style="margin: 0; font-size: 28px; letter-spacing: -0.02em">{{m.performanceFees}}</dd></div>
+<div style="background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 14px; color: #34507F">Gross margin</dt><dd class="num" style="margin: 0; font-size: 28px; letter-spacing: -0.02em">{{m.grossMargin}}</dd></div>
+</dl>
+<div style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; min-width: 0; padding: 24px; gap: 14px; border-radius: 20px; background: #0B1B3A; color: #FAF8F3">
+<span>Yearly surplus after running costs</span>
+<span class="num" style="font-size: 32px; color: #D4A537">{{m.surplus}}</span>
+</div>
+<table style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px">
+<caption class="vh">Revenue breakdown</caption>
+<tbody>
+<tr><th scope="row" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: left; font-weight: 400; color: #34507F">Seed subscriptions</th><td class="num" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: right; color: #0B1B3A">{{m.seed}}</td></tr>
+<tr><th scope="row" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: left; font-weight: 400; color: #34507F">Core subscriptions</th><td class="num" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: right; color: #0B1B3A">{{m.core}}</td></tr>
+<tr><th scope="row" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: left; font-weight: 400; color: #34507F">Private fees</th><td class="num" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: right; color: #0B1B3A">{{m.privateTotal}}</td></tr>
+<tr><th scope="row" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: left; font-weight: 400; color: #34507F">Running costs</th><td class="num" style="padding: 10px 0; border-bottom: 1px solid #E7E0CF; text-align: right; color: #0B1B3A">{{m.burn}}</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #34507F">Assumes ₹13.04 Lakh average core capital, ₹1.2 Cr average private capital, a 20% private return and about ₹15,000 a month of base cost plus ₹2,161 per client a year.</p>
+</div>
+</div>
+</section>
+</div>
+
+<dc-import name="Footer" hint-size="100%,280px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { seed: 250, core: 120, priv: 40 }; }
+  renderVals() {
+    const LAKH = 1e5, CRORE = 1e7;
+    const a = { seedPrice: 799, corePrice: 3499, seedCapital: 1 * LAKH, avgCoreCapital: 13.04 * LAKH, avgPrivateCapital: 1.2 * CRORE, managementFee: 0.01, privateReturn: 0.2, performanceFee: 0.15, baseBurn: 180000, burnPerClient: 2161 };
+    const stagesData = [
+      { id: 'm6', label: '6-month pilot', mix: { seed: 60, core: 25, priv: 8 } },
+      { id: 'y1', label: 'Year 1 target', mix: { seed: 250, core: 120, priv: 40 } },
+      { id: 'y2', label: 'Year 2 scale', mix: { seed: 800, core: 350, priv: 120 } }
+    ];
+    const compactInr = (value) => {
+      const sign = value < 0 ? '−' : '';
+      const abs = Math.abs(value);
+      const body = abs >= CRORE ? (abs / CRORE).toFixed(2) + ' Cr' : (abs / LAKH).toFixed(2) + 'L';
+      return sign + '₹' + body;
+    };
+    const runModel = (mix) => {
+      const seed = mix.seed * a.seedPrice * 12;
+      const core = mix.core * a.corePrice * 12;
+      const privateAum = mix.priv * a.avgPrivateCapital;
+      const mgmt = privateAum * a.managementFee;
+      const perf = privateAum * a.privateReturn * a.performanceFee;
+      const burn = a.baseBurn + a.burnPerClient * (mix.seed + mix.core + mix.priv);
+      const revenue = seed + core + mgmt + perf;
+      return {
+        linkedAum: mix.seed * a.seedCapital + mix.core * a.avgCoreCapital + privateAum,
+        fixedArr: seed + core + mgmt, performanceFees: perf,
+        seed, core, privateTotal: mgmt + perf, burn,
+        surplus: revenue - burn,
+        grossMargin: revenue > 0 ? (revenue - burn) / revenue : 0
+      };
+    };
+    const breakEvenCoreClients = () => Math.ceil(a.baseBurn / (a.corePrice * 12 - a.burnPerClient));
+
+    const st = this.state || {};
+    const mix = { seed: st.seed ?? 250, core: st.core ?? 120, priv: st.priv ?? 40 };
+    const found = stagesData.find((s) => s.mix.seed === mix.seed && s.mix.core === mix.core && s.mix.priv === mix.priv);
+    const stageId = found ? found.id : null;
+    const r = runModel(mix);
+
+    const stages = stagesData.map((s) => {
+      const on = s.id === stageId;
+      return { label: s.label, pressed: on ? 'true' : 'false', bg: on ? '#0B1B3A' : '#fff', border: on ? '#0B1B3A' : '#E7E0CF', fg: on ? '#FAF8F3' : '#0B1B3A', pick: () => this.setState({ ...s.mix }) };
+    });
+    const defs = [
+      { key: 'seed', label: 'Seed clients', hint: '₹1 Lakh, ₹799 a month', max: 1000 },
+      { key: 'core', label: 'Core clients', hint: '₹5–25 Lakh, ₹3,499 a month', max: 500 },
+      { key: 'priv', label: 'Private clients', hint: '₹50 Lakh+, 1% + 15% above HWM', max: 150 }
+    ];
+    const sliders = defs.map((d) => ({
+      id: 'inv-' + d.key, label: d.label, hint: d.hint, max: d.max, value: mix[d.key],
+      shown: mix[d.key].toLocaleString('en-IN'), pct: (mix[d.key] / d.max * 100) + '%',
+      onChange: (e) => this.setState({ [d.key]: Number(e.target.value) })
+    }));
+    const growth = [
+      { step: 'Step 1: entry', price: '₹799 / month', title: '₹1 Lakh seed plan', body: 'Whole-share stock picking, COILBREAK™, LiquidBees and plain-English signals. Sceptical investors see real trades in their own account before scaling up.' },
+      { step: 'Step 2: core', price: '₹3,499 / month', title: '₹5 Lakh to ₹25 Lakh', body: "All 8–9 strategies across NSE, BSE and MCX evening, guided CDSL pledging, a daily audit report and a one-click tax pack (ITR-3) for the client's CA." },
+      { step: 'Step 3: scale', price: '1% + 15% above HWM', title: '₹50 Lakh to ₹5 Crore+', body: 'Performance fee only above the high-water mark and an 8% hurdle, nothing in a drawdown. Family console for up to six PANs, overflow capacity and an advisor portal.', featured: true }
+    ];
+    const path = growth.map((g) => ({
+      ...g,
+      bg: g.featured ? '#0B1B3A' : '#fff', border: g.featured ? '0' : '1px solid #E7E0CF', fg: g.featured ? '#FAF8F3' : '#0B1B3A',
+      stepColor: g.featured ? '#D4A537' : '#8E6822', bodyColor: g.featured ? '#B3C2DB' : '#34507F'
+    }));
+    const m = {
+      linkedAum: compactInr(r.linkedAum), fixedArr: compactInr(r.fixedArr), performanceFees: compactInr(r.performanceFees),
+      grossMargin: Math.round(r.grossMargin * 100) + '%', surplus: compactInr(r.surplus),
+      seed: compactInr(r.seed), core: compactInr(r.core), privateTotal: compactInr(r.privateTotal), burn: compactInr(-r.burn)
+    };
+    return { deckUrl: '/isomorph-one-investor-deck.pdf', breakEven: breakEvenCoreClients(), path, stages, sliders, m };
+  }
+}
+</script>
+</body>
+</html>

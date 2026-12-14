@@ -1,5 +1,7 @@
 # Isomorph One — marketing site
 
+> Design files, logo guidelines and the UX case study are in [`UX/`](UX/README.md).
+
 React 18 + TypeScript + Vite, as a single landing page. CSS Modules with shared design tokens. No UI library and no router.
 
 ## Run it

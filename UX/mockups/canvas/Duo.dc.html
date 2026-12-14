@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Isomorph One two-colour pairs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1800px; box-sizing: border-box; padding: 64px; background: #F6F7F9; font-family: Inter, sans-serif; color: #0F172A; display: flex; flex-direction: column; gap: 40px">
+
+<header style="display: flex; flex-direction: column; gap: 12px; max-width: 1040px">
+<div class="mono" style="font-size: 12px; color: #4F46E5">Isomorph One · Brand colour · Round 2</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em">Eight two-colour pairs</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #475569">Each pair is a dark <strong style="color: #0F172A">base</strong> colour (trust, text, backgrounds) and a bright <strong style="color: #0F172A">spark</strong> colour (highlights, charts, the call to action). The gradient runs from one to the other. Profit green and loss red stay separate in every pair.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{pairs}}" as="p" hint-placeholder-count="8">
+<div style="background: #fff; border: {{p.border}}; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 190px; box-sizing: border-box; padding: 24px; background: linear-gradient(120deg, {{p.a}} 0%, {{p.a}} 38%, {{p.b}} 100%); display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center"><div class="mono" style="color: #fff; opacity: .85">{{p.num}}</div><sc-if value="{{p.tag}}" hint-placeholder-val="{{false}}"><div class="mono" style="background: #fff; color: #0F172A; padding: 4px 8px; border-radius: 999px">{{p.tag}}</div></sc-if></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6L54.5 19L32 32L9.5 19Z" fill="{{p.b}}"/><path d="M9.5 19L32 32V58L9.5 45Z" fill="{{p.dark}}"/><path d="M32 32L54.5 19V45L32 58Z" fill="{{p.face}}"/><path d="M36 46L41 40L45 42L51 31" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: #fff; line-height: 1">Isomorph <span style="font-weight: 400">One</span></div>
+</div>
+</div>
+<div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; letter-spacing: -0.01em">{{p.name}}</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #475569"><div style="height: 44px; border-radius: 10px; background: {{p.a}}"></div><div><strong style="color: #0F172A">Base</strong> · {{p.a}}</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #475569"><div style="height: 44px; border-radius: 10px; background: {{p.b}}; border: 1px solid rgba(15,23,42,.08)"></div><div><strong style="color: #0F172A">Spark</strong> · {{p.b}}</div></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="#" style="text-decoration: none; background: {{p.a}}; color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 13px">Start with ₹1 Lakh</a>
+<a href="#" style="text-decoration: none; background: {{p.b}}; color: {{p.onB}}; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 13px">Live pod</a>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #475569">{{p.why}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #475569"><strong style="color: #0F172A">Watch-out:</strong> {{p.risk}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid #E2E8F0; padding-top: 20px; font-size: 14px; color: #475569">
+<div>Shared by every pair: <strong style="color: #15803D">Profit #16A34A</strong> · <strong style="color: #B91C1C">Loss #DC2626</strong> · Warning #F59E0B · Neutral #64748B</div>
+<div class="mono">Pick a pair → full tint scale + final logo</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1800}}'>
+class Component extends DCLogic {
+renderVals() {
+const base = '1px solid #E2E8F0';
+const pairs = [
+{ num: '01', name: 'Indigo × Cyan', tag: 'Top pick', a: '#4F46E5', b: '#22D3EE', dark: '#1E1B4B', face: '#4F46E5', onB: '#0F172A', border: '2px solid #4F46E5',
+  why: 'Trust from the indigo, AI and data from the cyan. Different from every Indian broker, and nowhere near the P&L colours.',
+  risk: 'cyan text on white is hard to read, so use it for highlights only.' },
+{ num: '02', name: 'Navy × Gold', tag: 'Runner-up', a: '#0B1B3A', b: '#D4A537', dark: '#050C1C', face: '#1E3A6E', onB: '#0B1B3A', border: base,
+  why: 'Private-bank confidence. Gold means wealth in India and suits the ₹5 Cr family-office story.',
+  risk: 'can feel exclusive to ₹799/mo users. Keep gold for small accents.' },
+{ num: '03', name: 'Cobalt × Lime', tag: '', a: '#2F5BFF', b: '#D4F55C', dark: '#0B1E5B', face: '#2F5BFF', onB: '#1A2E05', border: base,
+  why: 'High energy and very modern. It reads young and fast, and stands out in ads and social.',
+  risk: 'lime is close to profit green on charts.' },
+{ num: '04', name: 'Petrol × Coral', tag: '', a: '#0E4D64', b: '#FF7A59', dark: '#062A37', face: '#0E4D64', onB: '#2A0E05', border: base,
+  why: 'Calm, grown-up petrol blue with a warm, human coral. It feels friendly and still serious.',
+  risk: 'coral sits near loss red, so keep it away from numbers.' },
+{ num: '05', name: 'Violet × Peach', tag: '', a: '#6D28D9', b: '#FDBA74', dark: '#2E1065', face: '#6D28D9', onB: '#3B1A03', border: base,
+  why: 'Creative and warm, and the most approachable of the eight. Good for first-time investors.',
+  risk: 'violet is close to Upstox, and it looks less "fund".' },
+{ num: '06', name: 'Graphite × Ice', tag: '', a: '#111827', b: '#7DD3FC', dark: '#030712', face: '#374151', onB: '#0C2A3D', border: base,
+  why: 'Calm, technical, terminal-like. It lets the data and the charts do the talking.',
+  risk: 'can look plain, so it relies on strong typography and motion.' },
+{ num: '07', name: 'Royal × Tangerine', tag: '', a: '#1E40AF', b: '#FB923C', dark: '#0B1A4A', face: '#1E40AF', onB: '#2A1203', border: base,
+  why: 'Opposite colours, so the call to action pops on any page. Orange also adds an Indian warmth.',
+  risk: 'orange is close to the warning amber. Shift warnings to yellow.' },
+{ num: '08', name: 'Ink × Electric Violet', tag: '', a: '#0B0B14', b: '#8B5CF6', dark: '#1A1A2E', face: '#8B5CF6', onB: '#0B0B14', border: base,
+  why: 'Dark-mode first and premium, like a pro trading terminal with an AI glow.',
+  risk: 'a lot of AI products use this look, so it is the least ownable.' }
+];
+return { pairs };
+}
+}
+</script>
+</body>
+</html>

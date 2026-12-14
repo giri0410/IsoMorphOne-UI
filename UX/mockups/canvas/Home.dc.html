@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Isomorph One homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3}
+a{color:inherit}a:hover{color:#8E6822}
+:focus-visible{outline:2px solid #D4A537;outline-offset:3px;border-radius:6px}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+/* Button hovers (Button.module.css) */
+.b-gold:hover{background:#E0BF63 !important;color:#0B1B3A !important}
+.b-outline:hover{background:#0B1B3A !important;color:#FAF8F3 !important}
+.b-ondark:hover{border-color:#D4A537 !important;color:#F5EACB !important}
+.b-demo:hover{border-color:#D4A537 !important;color:#F5EACB !important}
+.b-pill:hover{border-color:#0B1B3A !important}
+.b-pill.on:hover{border-color:#0B1B3A !important}
+/* Hero proof row: three equal columns, one column on small phones. */
+.proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:520px){.proof{grid-template-columns:1fr;gap:16px}}
+/* Seed curve draws in once. */
+@media (prefers-reduced-motion: no-preference){.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s ease-out .3s forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAF8F3; font-family: Inter, system-ui, sans-serif; color: #0B1B3A; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<!-- NAV -->
+<dc-import name="Nav" active="home" hint-size="100%,81px"></dc-import>
+
+<!-- HERO (LandingPage .heroBand) -->
+<section id="top" style="position: relative; overflow: hidden; isolation: isolate">
+<canvas ref="{{cvRef}}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; display: block"></canvas>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(to bottom, rgba(250, 248, 243, 0), #FAF8F3); pointer-events: none; z-index: 0"></div>
+<div style="position: relative; z-index: 1; max-width: 1680px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 64px) 88px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; max-width: 13em; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(42px, 5.4vw, 76px); line-height: 1.06; letter-spacing: -0.035em">A <span style="white-space: nowrap">9-strategy</span> quant fund that trades inside your own broker account.</h1>
+<p style="margin: 0; max-width: 34em; font-size: 18px; color: #34507F">Automated trading on NSE, BSE and MCX from ₹1 Lakh. Your money stays in your Dhan, Zerodha or Upstox account, and every trade is explained in plain English.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#pricing" class="b-gold" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 15px 24px; border-radius: 12px; border: 1px solid transparent; background: #D4A537; color: #0B1B3A; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap">Start with ₹1 Lakh</a>
+<a href="LivePod.dc.html" class="b-outline" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 15px 24px; border-radius: 12px; border: 1px solid #0B1B3A; background: transparent; color: #0B1B3A; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap">See a live pod</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #34507F">₹799 a month. Pause any time.</p>
+</div>
+<dl class="proof" style="margin: 8px 0 0; display: grid; padding-top: 24px; border-top: 1px solid #E7E0CF">
+<sc-for list="{{proof}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<dt style="font-size: 14px; font-weight: 600">{{p.label}}</dt>
+<dd class="num" style="order: -1; margin: 0 0 4px; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.02em; line-height: 1.15; color: {{p.color}}">{{p.value}}</dd>
+<dd style="margin: 0; font-size: 13px; color: #34507F">{{p.note}}</dd>
+</div>
+</sc-for>
+</dl>
+<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; font-size: 14px">
+<span style="color: #34507F">Works with</span>
+<sc-for list="{{brokers}}" as="b" hint-placeholder-count="5">
+<span style="font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 17px; color: #546E9E">{{b.name}}</span>
+</sc-for>
+</p>
+</div>
+
+<!-- POD LEDGER (sections/PodLedger.tsx) -->
+<aside aria-label="Example day in a pod" style="flex: 1 1 440px; min-width: 0; background: #0B1B3A; color: #FAF8F3; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 30px 60px -30px rgba(11, 27, 58, 0.55)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 18px">What your pod did today</h2>
+<span role="status" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #B3C2DB"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #22C55E"></span>Trading in your Dhan account</span>
+</div>
+<div style="background: rgba(255, 255, 255, .04); border: 1px solid rgba(245, 234, 203, .12); border-radius: 16px; padding: 18px 18px 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; color: #B3C2DB">
+<span>₹1 Lakh seed model over 3 years, before tax</span>
+<span style="display: flex; gap: 16px"><span class="num" style="color: #D4A537">{{perf.podPct}}</span><span class="num" style="color: #8399BF">Nifty 500 {{perf.indexPct}}</span></span>
+</div>
+<svg viewBox="0 0 560 170" preserveAspectRatio="none" role="img" aria-label="Seed model grows from 1 lakh to 2.15 lakh over three years, against 1.35 lakh for the Nifty 500" style="width: 100%; height: 130px; display: block">
+<defs><linearGradient id="pl-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4A537" stop-opacity="0.28"></stop><stop offset="1" stop-color="#D4A537" stop-opacity="0"></stop></linearGradient></defs>
+<path d="{{perf.fill}}" fill="url(#pl-fill)"></path>
+<path d="{{perf.index}}" stroke="#8399BF" stroke-width="1.5" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{perf.pod}}" class="draw" stroke="#D4A537" stroke-width="2.5" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ledger}}" as="row" hint-placeholder-count="3">
+<li style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; padding: 14px 0; border-top: 1px solid rgba(245, 234, 203, .12)">
+<span class="num" style="font-size: 13px; color: #8399BF; padding-top: 2px">{{row.time}}</span>
+<div>
+<div style="font-weight: 600">{{row.title}}</div>
+<div style="font-size: 14px; color: #B3C2DB">{{row.body}}</div>
+</div>
+<span class="num" style="font-size: 15px; white-space: nowrap; color: {{row.color}}">{{row.value}}</span>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 12px; color: #8399BF; max-width: 30em">Example day from a ₹1 Lakh account. The curve is a backtested model, not a promise of future returns.</p>
+<a href="LivePod.dc.html" class="b-demo" style="text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(245, 234, 203, .3); color: #FAF8F3">Open the live demo</a>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- STEPS -->
+<section id="how" aria-labelledby="steps-title" style="max-width: 1680px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 64px); box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 id="steps-title" style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">Three steps, then it runs itself</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 36em">No servers, no code, no screen-watching. You stay in control of your account the whole time.</p>
+</div>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid #0B1B3A">
+<span class="num" style="font-size: 15px; color: #8E6822">{{s.n}}</span>
+<h3 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">{{s.title}}</h3>
+<p style="margin: 0; color: #34507F">{{s.body}}</p>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<!-- In the code, Live pod, How it trades, Fair fills and Daily check-in sit here; in this prototype they are their own artboards. -->
+
+<!-- SAFETY (sections/SafetySection.tsx) -->
+<section id="safety" aria-labelledby="safety-title" style="background: #0B1B3A; color: #FAF8F3">
+<div style="max-width: 1680px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 64px) 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<h2 id="safety-title" style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">Your money stays in your name</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px">
+<li style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(245, 234, 203, .18)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4A537" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+<div style="font-weight: 600; font-size: 17px">We never hold your money</div>
+<div style="font-size: 15px; color: #B3C2DB">Funds sit in your own broker account. We can place trades, but we can't withdraw or transfer anything.</div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(245, 234, 203, .18)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4A537" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h8"></path></svg>
+<div style="font-weight: 600; font-size: 17px">Daily loss limit of 2%</div>
+<div style="font-size: 15px; color: #B3C2DB">If your account is down 2% in a day, trading stops until tomorrow. On ₹1 Lakh, that's ₹2,000 at most.</div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(245, 234, 203, .18)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4A537" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M12 3a7 7 0 1 0 7 9 5.5 5.5 0 0 1-7-9Z"></path></svg>
+<div style="font-weight: 600; font-size: 17px">Nothing on margin overnight</div>
+<div style="font-size: 15px; color: #B3C2DB">Every intraday trade is closed by 15:20. The ₹1 Lakh plan uses cash stocks only, with no futures or options.</div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(245, 234, 203, .18)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4A537" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3Z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<div style="font-weight: 600; font-size: 17px">Built to exchange rules</div>
+<div style="font-size: 15px; color: #B3C2DB">Orders go through your broker's approved route, tagged with an exchange algo ID (NSE/INSP/77559). You don't need a server or a static IP.</div>
+</li>
+</ul>
+</div>
+</section>
+
+<!-- PRICING (sections/PlanFinder.tsx) -->
+<section id="pricing" aria-labelledby="pricing-title" style="max-width: 1680px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 64px); box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 id="pricing-title" style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">Pick your starting capital</h2>
+<p style="margin: 0; font-size: 18px; color: #34507F; max-width: 36em">Your price and strategies depend on how much you put in. Start small and add more whenever you like.</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div role="group" aria-label="Starting capital" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="7">
+<button type="button" class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="cursor: pointer; min-height: 44px; padding: 10px 16px; font: 500 15px Inter, system-ui, sans-serif; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}"><span class="num">{{t.label}}</span></button>
+</sc-for>
+</div>
+<div aria-live="polite" style="background: #FFFFFF; border: 1px solid #E7E0CF; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #8E6822">{{tier.plan}}</p>
+<p style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.025em; line-height: 1.1">{{tier.price}}</p>
+<p style="margin: 0; color: #34507F">{{tier.summary}}</p>
+</div>
+<dl style="flex: 1 1 260px; min-width: 0; margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; font-size: 15px">
+<dt style="color: #34507F">Strategies on</dt><dd style="margin: 0; font-weight: 600">{{tier.strategies}}</dd>
+<dt style="color: #34507F">Daily loss limit</dt><dd class="num" style="margin: 0; font-weight: 600">{{tier.lossLimit}}</dd>
+<dt style="color: #34507F">Markets</dt><dd style="margin: 0; font-weight: 600">{{tier.markets}}</dd>
+</dl>
+<a href="Ritual.dc.html" class="b-gold" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 15px 24px; border-radius: 12px; border: 1px solid transparent; background: #D4A537; color: #0B1B3A; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap">{{tier.cta}}</a>
+</div>
+</div>
+</section>
+
+<!-- In the code, the Investors band sits here; in this prototype it is its own artboard. -->
+
+<!-- FAQ (sections/Faq.tsx) -->
+<div style="padding-top: 96px">
+<section id="faq" style="max-width: 1680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px) 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
+<h2 style="margin: 0; flex: 1 1 280px; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">Questions people ask first</h2>
+<div style="flex: 2 1 520px; min-width: 0; border-top: 1px solid #E7E0CF">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #E7E0CF; padding: 20px 0">
+<button type="button" aria-expanded="{{f.expanded}}" onClick="{{f.toggle}}" style="width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 0; border: 0; background: transparent; color: #0B1B3A; cursor: pointer; text-align: left; font: 600 18px/1.55 Inter, system-ui, sans-serif">{{f.q}}<span class="num" aria-hidden="true" style="color: #8E6822; font-weight: 500">{{f.sign}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{true}}">
+<p style="margin: 12px 0 0; color: #34507F; max-width: 40em">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<!-- CLOSING CTA (components/ui/CtaBanner.tsx) -->
+<section style="max-width: 1680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px) 96px; box-sizing: border-box">
+<div style="position: relative; overflow: hidden; background: #0B1B3A; color: #FAF8F3; border-radius: 28px; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<svg width="420" height="200" viewBox="0 0 420 200" fill="none" aria-hidden="true" style="position: absolute; right: -20px; bottom: -10px; opacity: .35; pointer-events: none; display: block; max-width: 100%"><path d="M0 190L110 120L160 140L420 10" stroke="#D4A537" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="position: relative; max-width: 640px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em">9 battle-tested strategies. Zero custody. Built for India's next 100,000 quant investors.</h2>
+<p style="margin: 0; font-size: 18px; color: #B3C2DB">Start with ₹1 Lakh. Connect your broker today and your first check-in is tomorrow at 08:15.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#pricing" class="b-gold" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 15px 24px; border-radius: 12px; border: 1px solid transparent; background: #D4A537; color: #0B1B3A; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap">Start with ₹1 Lakh</a>
+<a href="LivePod.dc.html" class="b-ondark" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 15px 24px; border-radius: 12px; border: 1px solid rgba(245, 234, 203, .35); background: transparent; color: #FAF8F3; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap">See a live pod</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<dc-import name="Footer" hint-size="100%,280px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tier: 'seed', faqOpen: [true, false, false, false, false] };
+  }
+
+  componentDidMount() { this.startField(0); }
+  componentWillUnmount() { this.stopField(); }
+
+  stopField() {
+    if (this.fieldRetry) { cancelAnimationFrame(this.fieldRetry); this.fieldRetry = 0; }
+    if (this.fieldCleanup) { this.fieldCleanup(); this.fieldCleanup = null; }
+  }
+
+  /* Port of src/components/ui/ParticleField.tsx (spacing 46, ringRadius 190, reach 400). */
+  startField(tries) {
+    const canvas = this.cv;
+    const host = canvas && canvas.parentElement;
+    const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    if (!canvas || !host || !ctx) {
+      if (tries < 60) this.fieldRetry = requestAnimationFrame(() => this.startField(tries + 1));
+      return;
+    }
+    this.fieldRetry = 0;
+
+    const spacing = 46, ringRadius = 190, reach = 400;
+    const NAVY = [131, 153, 191];
+    const GOLD = [212, 165, 55];
+    const DEEP = [180, 134, 42];
+    const REST_NAVY = 0.22, REST_GOLD = 0.32, RING_BOOST = 0.45, RING_GROW = 1.2;
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0, height = 0, dots = [];
+    const pointer = { tx: 0, ty: 0, x: 0, y: 0, active: false, strength: 0 };
+
+    const build = () => {
+      const rect = host.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      for (let gy = spacing / 2; gy < height; gy += spacing) {
+        for (let gx = spacing / 2; gx < width; gx += spacing) {
+          const hx = gx + (Math.random() - 0.5) * spacing * 0.9;
+          const hy = gy + (Math.random() - 0.5) * spacing * 0.9;
+          dots.push({ hx, hy, x: hx, y: hy, heat: 0, r: 1.1 + Math.random() * 0.6, phase: Math.random() * Math.PI * 2, gold: Math.random() < 0.06 });
+        }
+      }
+    };
+
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+
+    const circle = (d, t, r) => {
+      const x = d.x + (reduceMotion ? 0 : Math.sin(t * 0.6 + d.phase) * 1.2);
+      const y = d.y + (reduceMotion ? 0 : Math.cos(t * 0.5 + d.phase) * 1.2);
+      ctx.moveTo(x + r, y);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    };
+
+    const draw = (time) => {
+      ctx.clearRect(0, 0, width, height);
+      const t = time / 1000;
+      for (const gold of [false, true]) {
+        ctx.beginPath();
+        for (const d of dots) if (d.heat < 0.02 && d.gold === gold) circle(d, t, d.r);
+        ctx.fillStyle = gold ? 'rgba(212,165,55,' + REST_GOLD + ')' : 'rgba(131,153,191,' + REST_NAVY + ')';
+        ctx.fill();
+      }
+      for (const d of dots) {
+        if (d.heat < 0.02) continue;
+        const c = d.gold ? mix(GOLD, DEEP, d.heat) : mix(NAVY, d.heat > 0.5 ? DEEP : GOLD, d.heat);
+        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + ((d.gold ? REST_GOLD : REST_NAVY) + d.heat * RING_BOOST) + ')';
+        ctx.beginPath();
+        circle(d, t, d.r + d.heat * RING_GROW);
+        ctx.fill();
+      }
+    };
+
+    let frame = 0;
+    let visible = true;
+
+    const step = (time) => {
+      pointer.x += (pointer.tx - pointer.x) * 0.12;
+      pointer.y += (pointer.ty - pointer.y) * 0.12;
+      pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.06;
+      for (const d of dots) {
+        let tx = d.hx, ty = d.hy, targetHeat = 0;
+        if (pointer.strength > 0.01) {
+          const vx = d.hx - pointer.x;
+          const vy = d.hy - pointer.y;
+          const dist = Math.hypot(vx, vy) || 0.0001;
+          if (dist < reach) {
+            const falloff = Math.pow(1 - dist / reach, 2) * pointer.strength;
+            const shift = (ringRadius - dist) * falloff;
+            tx = d.hx + (vx / dist) * shift;
+            ty = d.hy + (vy / dist) * shift;
+            targetHeat = Math.max(0, 1 - Math.abs(dist + shift - ringRadius) / 120) * pointer.strength;
+          }
+        }
+        d.x += (tx - d.x) * 0.1;
+        d.y += (ty - d.y) * 0.1;
+        d.heat += (targetHeat - d.heat) * 0.1;
+      }
+      draw(time);
+      frame = requestAnimationFrame(step);
+    };
+
+    const start = () => { if (!frame && visible && !document.hidden && !reduceMotion) frame = requestAnimationFrame(step); };
+    const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+
+    const onMove = (e) => {
+      const r = host.getBoundingClientRect();
+      pointer.tx = e.clientX - r.left;
+      pointer.ty = e.clientY - r.top;
+      if (!pointer.active) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
+      pointer.active = true;
+    };
+    const onLeave = () => { pointer.active = false; };
+    const onVisibility = () => (document.hidden ? stop() : start());
+
+    build();
+    draw(0);
+
+    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { build(); draw(performance.now()); }) : null;
+    if (resize) resize.observe(host);
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; if (visible) start(); else stop(); })
+      : null;
+    if (io) io.observe(host);
+
+    if (!reduceMotion) {
+      host.addEventListener('pointermove', onMove);
+      host.addEventListener('pointerleave', onLeave);
+      document.addEventListener('visibilitychange', onVisibility);
+      start();
+    }
+
+    this.fieldCleanup = () => {
+      stop();
+      if (resize) resize.disconnect();
+      if (io) io.disconnect();
+      host.removeEventListener('pointermove', onMove);
+      host.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }
+
+  renderVals() {
+    const st = this.state || {};
+    const inr = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+
+    // src/data/hero.ts heroProof (showReturns = true)
+    const proof = [
+      { value: '+114.8%', label: '3-year backtest on ₹1 Lakh', note: 'Nifty 500: +35.0%', color: '#15803D' },
+      { value: '₹0', label: 'of your money held by us', note: 'Funds stay with your broker', color: '#0B1B3A' },
+      { value: '2%', label: 'daily loss limit', note: 'Trading stops for the day', color: '#0B1B3A' }
+    ];
+
+    // src/data/strategies.ts brokers
+    const brokers = ['Dhan', 'Zerodha', 'Upstox', 'Fyers', 'Nuvama'].map((name) => ({ name }));
+
+    // src/data/performance.ts performance['3y']
+    const pod = 'M0 157.4 L15.6 155.5 L31.1 151.1 L46.7 149.1 L62.2 147.3 L77.8 147.5 L93.3 145.4 L108.9 138.5 L124.4 133.8 L140 126.6 L155.6 122.3 L171.1 117.2 L186.7 112.8 L202.2 116.3 L217.8 114.7 L233.3 114.6 L248.9 114.6 L264.4 113.9 L280 113.5 L295.6 109.3 L311.1 103.2 L326.7 98 L342.2 94.2 L357.8 87.7 L373.3 86.7 L388.9 80.9 L404.4 74.5 L420 73.5 L435.6 59.7 L451.1 51.7 L466.7 39.5 L482.2 38.2 L497.8 37.5 L513.3 34.4 L528.9 29.7 L544.4 20.2 L560 12.8';
+    const index = 'M0 157.4 L15.6 158.9 L31.1 164.8 L46.7 166.9 L62.2 153.8 L77.8 158.5 L93.3 153.9 L108.9 147.5 L124.4 158.4 L140 155.5 L155.6 141.1 L171.1 156.8 L186.7 157.2 L202.2 155.7 L217.8 160.4 L233.3 153.6 L248.9 151.6 L264.4 162.1 L280 152.4 L295.6 143.8 L311.1 132.2 L326.7 115.3 L342.2 108.8 L357.8 104.7 L373.3 115.2 L388.9 106 L404.4 109.5 L420 111.3 L435.6 121.2 L451.1 128 L466.7 130.4 L482.2 115 L497.8 132.2 L513.3 143.3 L528.9 138.5 L544.4 121.9 L560 113.3';
+    const perf = { podPct: '+114.8%', indexPct: '+35.0%', pod, index, fill: pod + ' L560 170 L0 170 Z' };
+
+    // src/data/signals.ts heroLedger
+    const toneColor = { profit: '#4ADE80', gold: '#D4A537' };
+    const ledger = [
+      { time: '09:16', title: 'Bought 57 COFORGE shares', body: 'Trading volume opened at 3.8× normal, backed by a ₹420 Cr deal announcement.', value: '+₹854', tone: 'profit' },
+      { time: '10:32', title: 'Skipped RELIANCE', body: 'Buying was too weak to trust. It fell 1.45% in the next 15 minutes.', value: '₹620 saved', tone: 'gold' },
+      { time: '15:20', title: 'Closed every intraday trade', body: 'Nothing bought on margin is carried overnight.', value: '+₹1,072', tone: 'profit' }
+    ].map((r) => ({ ...r, color: toneColor[r.tone] }));
+
+    // LandingPage.tsx steps
+    const steps = [
+      { title: 'Connect your broker', body: "Link Dhan, Zerodha, Upstox, Fyers or Nuvama in about two minutes. You approve access on your broker's own page." },
+      { title: 'Choose your capital', body: 'Start with ₹1 Lakh. More strategies switch on as your capital grows, up to all nine from ₹10 Lakh.' },
+      { title: 'Check in once a day', body: 'At 08:15, one tap confirms your broker login. After that the pod trades on its own and reports back at 23:45.' }
+    ].map((s, i) => ({ ...s, n: i + 1 }));
+
+    // src/data/tiers.ts
+    const HWM = '1% a year + 15% above your high-water mark';
+    const T = [
+      { id: 'seed', label: '₹1 Lakh', capital: 1e5, plan: 'Seed plan', price: '₹799 a month', strategies: '2 of 9', markets: 'NSE stocks', cta: 'Start with ₹1 Lakh',
+        summary: 'Whole-share stock picking, the long-term core with LiquidBees, and plain-English signals. A low-cost way to see real trades in your own account before you add more.' },
+      { id: 'starter', label: '₹5 Lakh', capital: 5e5, plan: 'Core plan', price: '₹3,499 a month', strategies: 'Index + commodities added', markets: 'NSE, BSE, MCX', cta: 'Start with ₹5 Lakh',
+        summary: 'Adds Nifty and Sensex index trading and the evening commodity session, plus a daily audit report and a tax pack for your CA.' },
+      { id: 'full', label: '₹10 Lakh', capital: 1e6, plan: 'Core plan', price: '₹3,499 a month', strategies: 'All 9', markets: 'NSE, BSE, MCX', cta: 'Start with ₹10 Lakh',
+        summary: 'Every strategy is on, including BankNifty. Your capital is spread across stocks, indices and commodities through the day and evening.' },
+      { id: 'stacked', label: '₹20 Lakh', capital: 2e6, plan: 'Core plan', price: '₹3,499 a month', strategies: 'All 9, with pledging', markets: 'NSE, BSE, MCX', cta: 'Start with ₹20 Lakh',
+        summary: 'All nine strategies, plus guided pledging of your holdings through CDSL, so the same capital can back more trades.' },
+      { id: 'hni50', label: '₹50 Lakh', capital: 5e6, plan: 'Private plan', price: HWM, strategies: 'All 9, priority capacity', markets: 'NSE, BSE, MCX', cta: 'Talk to us',
+        summary: 'You only pay the performance fee on new profits above your previous peak, after an 8% hurdle. No fee in a drawdown.' },
+      { id: 'hni100', label: '₹1 Crore', capital: 1e7, plan: 'Private plan', price: HWM, strategies: 'All 9, priority capacity', markets: 'NSE, BSE, MCX', cta: 'Talk to us',
+        summary: 'Larger orders are worked more slowly to protect your price, and you get a dedicated advisor portal.' },
+      { id: 'family', label: '₹5 Crore', capital: 5e7, plan: 'Family office', price: HWM, strategies: 'All 9, across family accounts', markets: 'NSE, BSE, MCX', cta: 'Talk to us',
+        summary: 'Run up to six family accounts (different PANs) from one console, with combined reporting.' }
+    ];
+    const DAILY_LOSS_LIMIT = 0.02;
+    const curId = st.tier ?? 'seed';
+    const cur = T.find((t) => t.id === curId) || T[0];
+    const tiers = T.map((t) => {
+      const on = t.id === cur.id;
+      return {
+        label: t.label,
+        pressed: on ? 'true' : 'false',
+        cls: on ? 'b-pill on' : 'b-pill',
+        border: on ? '#0B1B3A' : '#E7E0CF',
+        bg: on ? '#0B1B3A' : '#FFFFFF',
+        fg: on ? '#FAF8F3' : '#0B1B3A',
+        pick: () => this.setState({ tier: t.id })
+      };
+    });
+    const tier = { ...cur, lossLimit: inr(cur.capital * DAILY_LOSS_LIMIT) };
+
+    // src/data/faq.ts (first item open, like <details open={i === 0}>)
+    const F = [
+      { q: 'Can Isomorph take money out of my account?', a: 'No. Your broker gives us permission to place orders only. Withdrawals and transfers stay with you, and the daily login expires every night.' },
+      { q: 'What happens if the market crashes?', a: 'Trading stops for the day once your account is down 2%. Intraday trades are always closed by 15:20, and the long-term core uses no borrowed money.' },
+      { q: 'Can I pause or stop at any time?', a: 'Yes. Pause from the app with one tap, or simply skip the 08:15 check-in. Your open positions stay in your broker account, where you can manage them yourself.' },
+      { q: 'Do I need to understand trading?', a: 'No. Every trade and every skipped trade is explained in one plain sentence, in the app and in your nightly report.' },
+      { q: 'How are taxes handled?', a: "Trades happen in your own account, so your broker's statements are your records. Plans from ₹5 Lakh include a one-click tax pack for your CA (ITR-3)." }
+    ];
+    const openList = st.faqOpen || [true, false, false, false, false];
+    const faq = F.map((f, i) => {
+      const open = !!openList[i];
+      return {
+        q: f.q, a: f.a, open,
+        expanded: open ? 'true' : 'false',
+        sign: open ? '−' : '+',
+        toggle: () => {
+          const next = ((this.state && this.state.faqOpen) || openList).slice();
+          next[i] = !next[i];
+          this.setState({ faqOpen: next });
+        }
+      };
+    });
+
+    return {
+      cvRef: this.cvRef || (this.cvRef = (el) => { this.cv = el; }),
+      proof, brokers, perf, ledger, steps, tiers, tier, faq
+    };
+  }
+}
+</script>
+</body>
+</html>
