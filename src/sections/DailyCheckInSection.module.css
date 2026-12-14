@@ -1,0 +1,46 @@
+.layout { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-bottom: var(--section-y); }
+.steps { flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; }
+.step { width: 100%; text-align: left; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px 16px; border: 0; border-left: 3px solid var(--line); border-radius: 0 14px 14px 0; background: transparent; color: var(--navy-900); cursor: pointer; }
+.step:hover { background: var(--ivory); }
+.done { border-left-color: var(--navy-900); }
+.current { border-left-color: var(--gold-500); background: var(--sand); }
+.time { font-size: 15px; color: var(--navy-500); padding-top: 2px; }
+.current .time { color: var(--gold-700); }
+.stepTitle { font-weight: 600; font-size: 17px; }
+
+.device { flex: 0 1 380px; min-width: 0; margin-inline: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.pager { display: flex; align-items: center; gap: 12px; }
+
+.screen { height: 100%; display: flex; flex-direction: column; }
+.bar { padding: 22px 20px 14px; display: flex; align-items: center; gap: 10px; }
+.icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+.appName { font-weight: 600; font-size: 15px; }
+.sub { font-size: 12px; opacity: .75; }
+.body { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.message { background: var(--white); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 rgba(11, 27, 58, .06); }
+.heading { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+.line { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.line > span:first-child { color: var(--navy-500); }
+.line > span:last-child { text-align: right; }
+.note { font-size: 13px; color: var(--navy-500); }
+.footer { padding: 16px 20px 22px; }
+.action { width: 100%; min-height: 50px; border: 0; border-radius: 14px; font-weight: 600; font-size: 16px; cursor: pointer; }
+
+/* Screen skins. WhatsApp and broker screens are generic stand-ins, not real app UI. */
+.whatsapp { background: #ece5dd; }
+.whatsapp .bar { background: #075e54; color: #fff; }
+.whatsapp .icon { background: var(--ivory); color: var(--navy-900); }
+.whatsapp .action { background: #25d366; color: var(--navy-900); }
+.broker { background: #f4f6fa; }
+.broker .bar { background: var(--white); color: var(--navy-900); border-bottom: 1px solid #e2e8f0; }
+.broker .icon { background: #1e40af; color: #fff; }
+.broker .action { background: #1e40af; color: #fff; }
+.app { background: var(--ivory); }
+.app .bar { background: var(--navy-900); color: var(--ivory); }
+.app .icon { background: var(--gold-500); color: var(--navy-900); }
+.app .action { background: var(--gold-500); color: var(--navy-900); }
+
+.profit { color: var(--profit); }
+.loss { color: var(--loss); }
+.gold { color: var(--gold-700); }
+.scenarios { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }

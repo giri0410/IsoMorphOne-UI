@@ -1,0 +1,7 @@
+.wrap { display: flex; flex-direction: column; gap: 24px; }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+.main { flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.price { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.025em; line-height: 1.1; }
+.facts { flex: 1 1 260px; min-width: 0; margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; font-size: 15px; }
+.facts dt { color: var(--navy-500); }
+.facts dd { margin: 0; font-weight: 600; }

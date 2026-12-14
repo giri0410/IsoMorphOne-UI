@@ -1,0 +1,30 @@
+.page { background: var(--navy-900); color: var(--ivory); padding-block: 40px 64px; border-top: 1px solid rgba(245, 234, 203, .12); }
+.page :global(.lead) { color: var(--navy-200); }
+.page :global(.kicker) { color: var(--gold-500); }
+.page a:hover { color: var(--gold-300); }
+
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 24px; }
+.sideHead { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.who { font-size: 14px; color: var(--navy-300); }
+.total { display: flex; flex-direction: column; align-items: flex-end; }
+.total .num { font-size: 28px; letter-spacing: -0.02em; min-height: 1.2em; }
+.totalLabel { font-size: 12px; color: var(--navy-300); }
+.rows, .capacity { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.rowHead { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; color: var(--navy-100); }
+.note { font-size: 13px; color: var(--navy-300); }
+
+.route { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px; }
+.route li { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid var(--gold-500); }
+.routeNum { color: var(--gold-500); font-size: 14px; }
+.routeTitle { font-size: 18px; }
+.routeBody { font-size: 15px; color: var(--navy-200); }
+
+.twoCol { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.twoCol > * { flex: 1 1 440px; min-width: 0; }
+.fleet { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fleet dt { font-size: 13px; color: var(--navy-300); }
+.fleet dd { margin: 0; font-size: 26px; }
+.brokers { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.brokers li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(245, 234, 203, .12); color: var(--navy-100); }
+.stop { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 8px; }
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 24px; }

@@ -1,0 +1,12 @@
+.track { border-radius: var(--radius-pill); background: rgba(11, 27, 58, .08); overflow: hidden; }
+.onDark { background: rgba(255, 255, 255, .08); }
+.sm, .sm .fill { height: 8px; }
+.md, .md .fill { height: 12px; }
+.fill { border-radius: var(--radius-pill); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
+.gold { background: var(--gold-500); }
+.teal { background: #5eead4; }
+.red { background: #f87171; }
+.amber { background: #f59e0b; }
+.blue { background: #93c5fd; }
+.green { background: #4ade80; }
+.muted { background: var(--navy-300); }

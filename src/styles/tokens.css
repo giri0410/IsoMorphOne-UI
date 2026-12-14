@@ -1,0 +1,72 @@
+/*
+ * Isomorph One design tokens.
+ * Brand: Navy x Gold. Gold is reserved for growth and the primary call to action.
+ * Profit/loss colours never change with the brand.
+ */
+:root {
+  /* Navy scale (base) */
+  --navy-50: #eef2f8;
+  --navy-100: #d9e1ee;
+  --navy-200: #b3c2db;
+  --navy-300: #8399bf;
+  --navy-400: #546e9e;
+  --navy-500: #34507f;
+  --navy-600: #253d66;
+  --navy-700: #1a2e51;
+  --navy-800: #13233f;
+  --navy-900: #0b1b3a;
+  --navy-950: #060f22;
+
+  /* Gold scale (spark) */
+  --gold-50: #fbf6e9;
+  --gold-100: #f5eacb;
+  --gold-200: #ebd597;
+  --gold-300: #e0bf63;
+  --gold-500: #d4a537;
+  --gold-600: #b4862a;
+  --gold-700: #8e6822; /* use for gold text on light backgrounds */
+  --gold-800: #6b4f1c;
+
+  /* Surfaces */
+  --ivory: #faf8f3;
+  --sand: #f3efe5;
+  --line: #e7e0cf;
+  --line-soft: #efeadf;
+  --white: #ffffff;
+
+  /* Semantic */
+  --text: var(--navy-900);
+  --text-muted: var(--navy-500);
+  --profit: #15803d;
+  --profit-on-dark: #4ade80;
+  --loss: #b91c1c;
+  --loss-on-dark: #f87171;
+  --info: #0ea5e9;
+
+  /* Type */
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fs-display: clamp(42px, 5.4vw, 76px);
+  --fs-h1: clamp(34px, 4.4vw, 54px);
+  --fs-h2: clamp(30px, 3.4vw, 42px);
+  --fs-h3: 22px;
+  --fs-lead: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-micro: 13px;
+
+  /* Space & shape */
+  --container: 1680px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --section-y: 96px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-pod: 0 30px 60px -30px rgba(11, 27, 58, 0.55);
+  --focus: 0 0 0 2px var(--ivory), 0 0 0 4px var(--gold-500);
+}

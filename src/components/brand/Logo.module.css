@@ -1,0 +1,5 @@
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.wordmark { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--navy-900); white-space: nowrap; }
+.one { font-weight: 300; color: var(--gold-700); }
+.dark { color: var(--ivory); }
+.dark .one { color: var(--gold-500); }

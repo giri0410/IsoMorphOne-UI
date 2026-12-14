@@ -1,0 +1,26 @@
+.heroBand { position: relative; overflow: hidden; isolation: isolate; }
+/* Soft fade at the bottom so the field melts into the next section. */
+.heroBand::after { content: ''; position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(to bottom, transparent, var(--ivory)); pointer-events: none; z-index: 0; }
+.hero { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-block: 72px 88px; }
+.heroText { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.heroText h1 { max-width: 13em; }
+.hero > aside { flex: 1 1 440px; min-width: 0; }
+.nowrap { white-space: nowrap; }
+.sub { max-width: 34em; }
+.cta { display: flex; flex-direction: column; gap: 10px; }
+
+/* Proof row: one result and two safety facts, equal weight. */
+.proof { margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.proof > div { display: flex; flex-direction: column; gap: 2px; }
+.proof dd { margin: 0; }
+.proof dt { font-size: 14px; font-weight: 600; }
+.proofValue { order: -1; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 4px !important; }
+.proofNote { font-size: 13px; color: var(--navy-500); }
+@media (max-width: 520px) { .proof { grid-template-columns: 1fr; gap: 16px; } }
+
+.brokers { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; font-size: 14px; }
+.broker { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--navy-400); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px; }
+.step { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid var(--navy-900); }
+.stepNum { font-size: 15px; color: var(--gold-700); }

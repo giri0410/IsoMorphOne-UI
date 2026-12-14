@@ -1,0 +1,9 @@
+.wrap { padding-bottom: var(--section-y); display: flex; flex-wrap: wrap; gap: 48px; }
+.title { flex: 1 1 280px; }
+.list { flex: 2 1 520px; min-width: 0; border-top: 1px solid var(--line); }
+.item { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.q { cursor: pointer; list-style: none; font-weight: 600; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+.q::-webkit-details-marker { display: none; }
+.q::after { content: '+'; font-family: var(--font-mono); color: var(--gold-700); }
+.item[open] .q::after { content: '−'; }
+.a { margin-top: 12px; color: var(--navy-500); max-width: 40em; }

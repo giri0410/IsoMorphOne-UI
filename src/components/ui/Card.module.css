@@ -1,0 +1,14 @@
+.card { display: flex; flex-direction: column; min-width: 0; }
+.p-sm { padding: 16px; gap: 6px; }
+.p-md { padding: 24px; gap: 14px; }
+.p-lg { padding: 32px; gap: 18px; }
+.r-md { border-radius: var(--radius-md); }
+.r-lg { border-radius: var(--radius-lg); }
+.r-xl { border-radius: var(--radius-xl); }
+.white { background: var(--white); border: 1px solid var(--line); }
+.ivory { background: var(--ivory); border: 1px solid var(--line); }
+.gold { background: var(--gold-50); border: 1px solid var(--gold-200); color: var(--gold-800); }
+.navy { background: var(--navy-900); color: var(--ivory); }
+.navyRaised { background: var(--navy-800); color: var(--ivory); border: 1px solid rgba(245, 234, 203, .12); }
+.glass { background: rgba(255, 255, 255, .04); border: 1px solid rgba(245, 234, 203, .14); }
+.highlighted { border: 2px solid var(--gold-500); }

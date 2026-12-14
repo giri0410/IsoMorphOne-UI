@@ -1,0 +1,5 @@
+.banner { position: relative; overflow: hidden; background: var(--navy-900); color: var(--ivory); border-radius: 28px; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+.line { position: absolute; right: -20px; bottom: -10px; opacity: .35; pointer-events: none; }
+.text { position: relative; max-width: 640px; display: flex; flex-direction: column; gap: 12px; }
+.body { font-size: var(--fs-lead); color: var(--navy-200); }
+.actions { position: relative; display: flex; flex-wrap: wrap; gap: 10px; }

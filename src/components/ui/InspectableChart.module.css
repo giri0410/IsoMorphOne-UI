@@ -1,0 +1,16 @@
+.wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+.yAxis { position: relative; min-width: 64px; }
+.yAxis span { position: absolute; right: 0; transform: translateY(-50%); font-size: 13px; color: var(--navy-500); white-space: nowrap; }
+.plot { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.area { position: relative; cursor: crosshair; touch-action: pan-y; border-radius: 6px; }
+.area:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; }
+.rule { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--navy-200); pointer-events: none; }
+.dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--white); pointer-events: none; }
+.dotPod { background: var(--gold-600); }
+.dotIndex { background: var(--navy-300); }
+.tip { position: absolute; top: 4px; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 10px; background: var(--navy-900); color: var(--ivory); font-size: 13px; white-space: nowrap; pointer-events: none; box-shadow: 0 8px 20px -8px rgba(11, 27, 58, .5); }
+.tipMonth { font-weight: 600; }
+.tip i { display: inline-block; width: 10px; height: 0; margin-right: 8px; vertical-align: middle; }
+.keyPod { border-top: 3px solid var(--gold-500); }
+.keyIndex { border-top: 2px dashed var(--navy-300); }
+.xAxis { display: flex; justify-content: space-between; font-size: 13px; color: var(--navy-500); }

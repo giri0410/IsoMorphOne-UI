@@ -1,0 +1,5 @@
+.footer { border-top: 1px solid var(--line); }
+.inner { padding-block: 40px 56px; display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between; }
+.about { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+.nav { display: grid; grid-template-columns: repeat(2, minmax(140px, auto)); gap: 12px 48px; align-content: start; font-size: 15px; }
+.nav a { text-decoration: none; }

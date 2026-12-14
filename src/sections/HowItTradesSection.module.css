@@ -1,0 +1,60 @@
+/* Mirrors the "How it trades" mockup (Engine board). */
+.intro { padding-block: var(--section-y) 40px; display: flex; flex-direction: column; gap: 14px; }
+.title { max-width: 15em; }
+.intro :global(.lead) { font-size: 19px; }
+
+.facts { margin: 0 auto; padding-block: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
+.facts > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.facts dt { font-size: 14px; color: var(--navy-500); }
+.facts dd { margin: 0; font-size: 30px; }
+
+.sessions { padding-block: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.clockCol { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.clock { width: 320px; max-width: 100%; height: auto; }
+.arc { transition: stroke .25s ease, stroke-width .25s ease; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tab { font: 600 15px var(--font-body); padding: 11px 18px; min-height: 44px; border-radius: 12px; cursor: pointer; border: 1px solid var(--line); background: var(--white); color: var(--navy-900); }
+.tab:hover { border-color: var(--navy-900); }
+.tabOn, .tabOn:hover { background: var(--navy-900); border-color: var(--navy-900); color: var(--ivory); }
+
+.panel { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.hours { font-size: 15px; font-weight: 600; color: var(--gold-700); }
+.panelTitle { font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.025em; line-height: 1.12; }
+.panelBody { font-size: 18px; color: var(--navy-500); max-width: 32em; }
+.points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.points li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; }
+.tick { margin-top: 3px; }
+
+.groupsWrap { padding-block: 88px; display: flex; flex-direction: column; gap: 40px; }
+.groupsHead { max-width: 640px; display: flex; flex-direction: column; gap: 12px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); column-gap: 48px; border-top: 1px solid var(--line); }
+.group { padding: 32px 32px 32px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.groupTop { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.groupName { font-size: 15px; font-weight: 600; }
+.navy { color: var(--navy-700); }
+.profit { color: var(--profit); }
+.gold { color: var(--gold-700); }
+.groupStat { font-size: 14px; color: var(--navy-500); }
+.groupTitle { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; letter-spacing: -0.02em; }
+.groupBody { color: var(--navy-500); max-width: 34em; }
+.meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; }
+.meta dt { display: inline; color: var(--navy-500); }
+.meta dd { display: inline; margin: 0; font-weight: 500; }
+
+.aiWrap { padding-block: 88px; }
+.ai { background: var(--navy-900); color: var(--ivory); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.aiText { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.aiText p { font-size: 17px; color: var(--navy-200); max-width: 34em; }
+.aiTitle { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.025em; line-height: 1.12; }
+.quote { flex: 1 1 380px; min-width: 0; margin: 0; border: 1px solid rgba(212, 165, 55, .35); background: rgba(212, 165, 55, .08); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.quote figcaption { font-size: 13px; }
+.quote figcaption .num { color: var(--navy-300); }
+.quote figcaption strong { color: var(--gold-500); }
+.quote blockquote { margin: 0; font-size: 15px; color: #e2e8f0; }
+.quote a { margin-top: 8px; align-self: flex-start; color: var(--gold-500); font-weight: 600; font-size: 14px; }
+.quote a:hover { color: var(--gold-300); }
+
+.now { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--navy-500); margin-top: -8px; }
+.nowDot { width: 10px; height: 10px; border-radius: 50%; background: var(--white); border: 3px solid var(--navy-900); }
+.liveTag { margin-left: 8px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: #dcfce7; color: #166534; vertical-align: 1px; }
+.tabOn .liveTag { background: rgba(74, 222, 128, .2); color: #bbf7d0; }
